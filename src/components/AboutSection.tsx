@@ -7,7 +7,7 @@ import { SITE } from '../config/site';
 const CORNER_ICONS = [
   {
     src: '/icons/terminal.webp',
-    position: 'top-[4%] left-[2%] sm:left-[3%] md:left-[5%] w-[95px] sm:w-[130px] md:w-[150px] lg:w-[185px]',
+    position: 'top-[3%] left-[2%] sm:left-[3%] md:left-[4%] w-[105px] sm:w-[140px] md:w-[180px] lg:w-[220px] xl:w-[240px] 2xl:w-[340px]',
     delay: 0.1,
     fromLeft: true,
     tilt: '-rotate-12 hover:-rotate-6',
@@ -15,7 +15,7 @@ const CORNER_ICONS = [
   },
   {
     src: '/icons/gamepad.webp',
-    position: 'top-[4%] right-[2%] sm:right-[3%] md:right-[5%] w-[105px] sm:w-[140px] md:w-[165px] lg:w-[205px]',
+    position: 'top-[3%] right-[2%] sm:right-[3%] md:right-[4%] w-[115px] sm:w-[155px] md:w-[195px] lg:w-[240px] xl:w-[255px] 2xl:w-[360px]',
     delay: 0.15,
     fromLeft: false,
     tilt: 'rotate-12 hover:rotate-6',
@@ -23,7 +23,7 @@ const CORNER_ICONS = [
   },
   {
     src: '/icons/braces.webp',
-    position: 'bottom-[8%] left-[4%] sm:left-[7%] md:left-[10%] w-[80px] sm:w-[110px] md:w-[140px]',
+    position: 'bottom-[6%] left-[3%] sm:left-[6%] md:left-[8%] w-[90px] sm:w-[120px] md:w-[150px] lg:w-[175px] xl:w-[215px] 2xl:w-[270px]',
     delay: 0.25,
     fromLeft: true,
     tilt: '-rotate-12 hover:-rotate-6',
@@ -31,7 +31,7 @@ const CORNER_ICONS = [
   },
   {
     src: '/icons/thunderbolt.webp',
-    position: 'bottom-[8%] right-[5%] sm:right-[8%] md:right-[11%] w-[65px] sm:w-[90px] md:w-[115px]',
+    position: 'bottom-[6%] right-[4%] sm:right-[7%] md:right-[9%] w-[75px] sm:w-[100px] md:w-[125px] lg:w-[150px] xl:w-[185px] 2xl:w-[230px]',
     delay: 0.3,
     fromLeft: false,
     tilt: 'rotate-12 hover:rotate-6',
@@ -56,13 +56,15 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onContactClick }) =>
       {CORNER_ICONS.map((icon) => (
         <div key={icon.src} className={`absolute z-10 ${icon.position}`} aria-hidden="true">
           <FadeIn delay={icon.delay} x={icon.fromLeft ? -80 : 80} y={0} duration={0.9}>
-            <div className={`glass-float ${icon.floatDelay}`}>
+            <div className={`relative glass-float ${icon.floatDelay}`}>
+              {/* soft coloured glow behind the glass */}
+              <div className="absolute inset-[15%] rounded-full bg-[#3D5AFE]/25 blur-3xl" />
               <img
                 src={icon.src}
                 alt=""
                 loading="lazy"
                 draggable={false}
-                className={`w-full h-auto select-none transition-transform duration-500 hover:scale-105 ${icon.tilt}`}
+                className={`relative w-full h-auto select-none transition-transform duration-500 hover:scale-110 ${icon.tilt}`}
               />
             </div>
           </FadeIn>
