@@ -49,6 +49,9 @@ export const AnimatedText: React.FC<AnimatedTextProps> = ({
       style={style}
       className={`relative select-none ${className}`}
     >
+      {/* Screen readers get the plain sentence; the per-letter animation is visual only */}
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true">
       {words.map((word, wordIndex) => {
         const wordChars = word.split('');
         const startIndex = charCounter;
@@ -87,6 +90,7 @@ export const AnimatedText: React.FC<AnimatedTextProps> = ({
           </React.Fragment>
         );
       })}
+      </span>
     </p>
   );
 };

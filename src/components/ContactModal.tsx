@@ -1,9 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, CheckCircle2, Mail, Sparkles, Copy, Check } from 'lucide-react';
+import { X, CheckCircle2, Mail, Copy, Check } from 'lucide-react';
 import { ContactButton } from './ContactButton';
 import { copyTextToClipboard } from '../utils/clipboard';
 import { SITE } from '../config/site';
+import { useModal } from '../hooks/useModal';
 
 interface ContactModalProps {
   isOpen: boolean;
@@ -17,15 +18,21 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const copyTimerRef = useRef<number | null>(null);
+  const submitTimerRef = useRef<number | null>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+
+  useModal(isOpen, onClose, dialogRef);
 
   useEffect(() => {
     return () => {
       if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+      if (submitTimerRef.current) window.clearTimeout(submitTimerRef.current);
     };
   }, []);
 
-  const handleCopyEmail = () => {
-    void copyTextToClipboard(SITE.email);
+  const handleCopyEmail = async () => {
+    const ok = await copyTextToClipboard(SITE.email);
+    if (!ok) return;
     setCopiedEmail(true);
     if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
     copyTimerRef.current = window.setTimeout(() => setCopiedEmail(false), 2000);
@@ -53,15 +60,14 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
     document.body.removeChild(mailLink);
 
     setIsSubmitted(true);
-    setTimeout(() => {
-      setTimeout(() => {
-        setIsSubmitted(false);
-        onClose();
-        setName('');
-        setEmail('');
-        setMessage('');
-      }, 1800);
-    }, 400);
+    if (submitTimerRef.current) window.clearTimeout(submitTimerRef.current);
+    submitTimerRef.current = window.setTimeout(() => {
+      setIsSubmitted(false);
+      onClose();
+      setName('');
+      setEmail('');
+      setMessage('');
+    }, 2200);
   };
 
   return (
@@ -79,17 +85,22 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
 
           {/* Modal Card */}
           <motion.div
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="contact-modal-title"
+            tabIndex={-1}
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="relative w-full max-w-xl bg-[#121316] border-2 border-[#D7E2EA]/30 rounded-[32px] sm:rounded-[40px] p-6 sm:p-8 md:p-10 text-[#D7E2EA] shadow-2xl z-10"
+            className="relative w-full max-w-xl bg-[#121316] border-2 border-[#D7E2EA]/30 rounded-[32px] sm:rounded-[40px] p-6 sm:p-8 md:p-10 text-[#D7E2EA] shadow-2xl z-10 outline-none max-h-[92vh] overflow-y-auto"
           >
             {/* Close Button */}
             <button
               onClick={onClose}
               className="absolute top-6 right-6 text-[#D7E2EA]/70 hover:text-white p-2 rounded-full hover:bg-white/10 transition-colors cursor-pointer"
-              aria-label="Close dialog"
+              aria-label="Close contact form"
             >
               <X className="w-6 h-6" />
             </button>
@@ -109,25 +120,23 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
             ) : (
               <div>
                 <div className="mb-6">
-                  <div className="inline-flex items-center gap-2 text-xs font-medium tracking-widest uppercase text-[#7C93FF] bg-[#3D5AFE]/15 border border-[#3D5AFE]/35 px-3 py-1 rounded-full mb-3">
-                    <Sparkles className="w-3.5 h-3.5 text-[#3D5AFE]" />
-                    Let&apos;s Talk
-                  </div>
-                  <h3 className="hero-heading text-3xl sm:text-4xl font-black uppercase tracking-tight">
+                  <h3 id="contact-modal-title" className="hero-heading text-3xl sm:text-4xl font-black uppercase tracking-tight">
                     Let&apos;s Talk
                   </h3>
                   <p className="text-[#D7E2EA]/70 text-sm sm:text-base mt-2 font-light leading-relaxed">
-                    Let&apos;s talk about your next project, software collaboration, or internship opportunity—or just say hi!
+                    Internship offers, project ideas, or just a hello. Your mail app will open with the message ready to send.
                   </p>
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
-                    <label className="block text-xs uppercase tracking-wider font-medium text-[#D7E2EA]/70 mb-1.5">
+                    <label htmlFor="contact-name" className="block text-xs uppercase tracking-wider font-medium text-[#D7E2EA]/70 mb-1.5">
                       Your Name
                     </label>
                     <input
+                      id="contact-name"
                       type="text"
+                      autoComplete="name"
                       required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
@@ -137,12 +146,13 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
                   </div>
 
                   <div>
-                    <label className="block text-xs uppercase tracking-wider font-medium text-[#D7E2EA]/70 mb-1.5">
-                      Email Address
+                    <label htmlFor="contact-email" className="block text-xs uppercase tracking-wider font-medium text-[#D7E2EA]/70 mb-1.5">
+                      Your Email <span className="normal-case tracking-normal text-[#D7E2EA]/40">(optional)</span>
                     </label>
                     <input
+                      id="contact-email"
                       type="email"
-                      required
+                      autoComplete="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="alex@company.com"
@@ -151,10 +161,11 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
                   </div>
 
                   <div>
-                    <label className="block text-xs uppercase tracking-wider font-medium text-[#D7E2EA]/70 mb-1.5">
+                    <label htmlFor="contact-message" className="block text-xs uppercase tracking-wider font-medium text-[#D7E2EA]/70 mb-1.5">
                       Message
                     </label>
                     <textarea
+                      id="contact-message"
                       rows={4}
                       required
                       value={message}

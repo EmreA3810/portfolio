@@ -65,8 +65,7 @@ export const ServicesSection: React.FC = () => {
               delay={index * 0.1}
               y={25}
               duration={0.7}
-              data-cursor="Explore"
-              className="w-full border-b border-[rgba(12,12,12,0.15)] py-8 sm:py-10 md:py-12 group hover:bg-[#3D5AFE]/[0.04] transition-colors duration-200 cursor-pointer"
+              className="w-full border-b border-[rgba(12,12,12,0.15)] py-8 sm:py-10 md:py-12 group hover:bg-[#3D5AFE]/[0.04] transition-colors duration-200"
             >
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-8 md:gap-12">
                 {/* Number */}

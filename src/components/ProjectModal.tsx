@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 import { ProjectData } from './ProjectCard';
 import { ContactButton } from './ContactButton';
+import { useModal } from '../hooks/useModal';
 
 interface ProjectModalProps {
   project: ProjectData | null;
@@ -15,11 +16,13 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
   onClose,
   onContactClick,
 }) => {
-  if (!project) return null;
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useModal(project !== null, onClose, dialogRef);
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+      {project && (
+      <div key={project.id} className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -29,17 +32,22 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
         />
 
         <motion.div
+          ref={dialogRef}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="project-modal-title"
+          tabIndex={-1}
           initial={{ opacity: 0, scale: 0.95, y: 30 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 30 }}
           transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          className="relative w-full max-w-4xl bg-[#121316] border-2 border-[#D7E2EA]/30 rounded-[32px] sm:rounded-[48px] p-6 sm:p-8 md:p-10 text-[#D7E2EA] shadow-2xl z-10 max-h-[92vh] overflow-y-auto"
+          className="relative w-full max-w-4xl bg-[#121316] border-2 border-[#D7E2EA]/30 rounded-[32px] sm:rounded-[48px] p-6 sm:p-8 md:p-10 text-[#D7E2EA] shadow-2xl z-10 max-h-[92vh] overflow-y-auto outline-none"
         >
           {/* Close */}
           <button
             onClick={onClose}
             className="absolute top-6 right-6 text-[#D7E2EA]/70 hover:text-white p-2 rounded-full hover:bg-white/10 transition-colors cursor-pointer"
-            aria-label="Close modal"
+            aria-label="Close project details"
           >
             <X className="w-6 h-6" />
           </button>
@@ -64,7 +72,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                   </span>
                 )}
               </div>
-              <h3 className="font-medium uppercase text-2xl sm:text-3xl text-white tracking-wide">
+              <h3 id="project-modal-title" className="font-medium uppercase text-2xl sm:text-3xl text-white tracking-wide">
                 {project.title}
               </h3>
             </div>
@@ -137,6 +145,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
           </div>
         </motion.div>
       </div>
+      )}
     </AnimatePresence>
   );
 };

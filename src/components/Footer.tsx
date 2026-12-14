@@ -23,8 +23,9 @@ export const Footer: React.FC<FooterProps> = ({ onContactClick }) => {
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const handleCopyEmail = () => {
-    void copyTextToClipboard(SITE.email);
+  const handleCopyEmail = async () => {
+    const ok = await copyTextToClipboard(SITE.email);
+    if (!ok) return;
     setCopiedEmail(true);
     if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
     copyTimerRef.current = window.setTimeout(() => setCopiedEmail(false), 2000);

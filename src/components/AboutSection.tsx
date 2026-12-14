@@ -15,17 +15,16 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onContactClick }) =>
   return (
     <section
       id="about"
-      className="relative min-h-screen w-full flex flex-col items-center justify-center text-center px-5 sm:px-8 md:px-10 py-20 overflow-hidden bg-[#0C0C0C] select-none"
+      className="relative min-h-screen w-full flex flex-col items-center justify-center text-center px-5 sm:px-8 md:px-10 py-20 overflow-hidden bg-[#0C0C0C]"
     >
       {/* 4 Decorative 3D Corner Objects */}
       {/* 1. Top-left: 3D Code Terminal & </> Brackets Object (replaces Moon) */}
       <div
-        data-cursor="Explore"
         className="absolute top-[4%] left-[1%] sm:left-[2%] md:left-[4%] pointer-events-auto z-10 w-[125px] sm:w-[165px] md:w-[215px]"
+        aria-hidden="true"
       >
         <FadeIn delay={0.1} x={-80} y={0} duration={0.9}>
           <div
-            data-cursor="Explore"
             className="w-full h-auto drop-shadow-[0_20px_35px_rgba(0,0,0,0.75)] transition-transform duration-500 hover:scale-105 hover:-rotate-3"
           >
             <svg
@@ -33,8 +32,6 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onContactClick }) =>
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
               className="w-full h-auto overflow-visible"
-              role="img"
-              aria-label="3D Code Brackets and Terminal Object"
             >
               <defs>
                 {/* 3D Clay / Glossy Body Gradients (Deep Blue -> Electric Blue -> Light Blue) */}
@@ -172,12 +169,11 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onContactClick }) =>
 
       {/* 2. Bottom-left: 3D Curly Braces { } & Code Logic Cube (replaces Smile) */}
       <div
-        data-cursor="Explore"
         className="absolute bottom-[8%] left-[3%] sm:left-[6%] md:left-[10%] pointer-events-auto z-10 w-[115px] sm:w-[150px] md:w-[190px]"
+        aria-hidden="true"
       >
         <FadeIn delay={0.25} x={-80} y={0} duration={0.9}>
           <div
-            data-cursor="Explore"
             className="w-full h-auto drop-shadow-[0_20px_35px_rgba(0,0,0,0.75)] transition-transform duration-500 hover:scale-105 hover:rotate-3"
           >
             <svg
@@ -185,8 +181,6 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onContactClick }) =>
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
               className="w-full h-auto overflow-visible"
-              role="img"
-              aria-label="3D Code Curly Braces and Logic Block Object"
             >
               <defs>
                 <linearGradient id="cubeBack" x1="30" y1="30" x2="210" y2="215" gradientUnits="userSpaceOnUse">
@@ -285,12 +279,11 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onContactClick }) =>
 
       {/* 3. Top-right: 3D Game Console Controller Object (replaces Block/Lego) */}
       <div
-        data-cursor="Explore"
         className="absolute top-[4%] right-[1%] sm:right-[2%] md:right-[4%] pointer-events-auto z-10 w-[130px] sm:w-[175px] md:w-[225px]"
+        aria-hidden="true"
       >
         <FadeIn delay={0.15} x={80} y={0} duration={0.9}>
           <div
-            data-cursor="Explore"
             className="w-full h-auto drop-shadow-[0_22px_36px_rgba(0,0,0,0.8)] transition-transform duration-500 hover:scale-105 hover:rotate-3"
           >
             <svg
@@ -298,8 +291,6 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onContactClick }) =>
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
               className="w-full h-auto overflow-visible"
-              role="img"
-              aria-label="3D Game Console Controller Object"
             >
               <defs>
                 <linearGradient id="padDepth" x1="30" y1="45" x2="230" y2="195" gradientUnits="userSpaceOnUse">
@@ -408,19 +399,68 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onContactClick }) =>
         </FadeIn>
       </div>
 
-      {/* 4. Bottom-right: 3D group (shifted to match Electric Blue / Periwinkle tone) */}
+      {/* 4. Bottom-right: 3D phone (Flutter / mobile) */}
       <div
-        data-cursor="Explore"
         className="absolute bottom-[8%] right-[3%] sm:right-[6%] md:right-[10%] pointer-events-auto z-10 w-[130px] sm:w-[170px] md:w-[220px]"
+        aria-hidden="true"
       >
         <FadeIn delay={0.3} x={80} y={0} duration={0.9}>
-          <img
-            src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/Group_134-1.2e04f3ce.png"
-            alt="3D Geometric Group Element"
-            data-cursor="Explore"
-            className="w-full h-auto object-contain drop-shadow-[0_15px_30px_rgba(0,0,0,0.6)] hue-rotate-[-45deg] saturate-110"
-            loading="lazy"
-          />
+          <div className="w-full h-auto drop-shadow-[0_20px_35px_rgba(0,0,0,0.75)] transition-transform duration-500 hover:scale-105 hover:-rotate-3">
+            <svg
+              viewBox="0 0 240 240"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              className="w-full h-auto overflow-visible"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="phoneDepth" x1="60" y1="20" x2="190" y2="225" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#1E2B7A" />
+                  <stop offset="50%" stopColor="#121A4A" />
+                  <stop offset="100%" stopColor="#080B20" />
+                </linearGradient>
+                <linearGradient id="phoneBody" x1="55" y1="15" x2="180" y2="215" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#7C93FF" />
+                  <stop offset="42%" stopColor="#3D5AFE" />
+                  <stop offset="80%" stopColor="#2A3FD1" />
+                  <stop offset="100%" stopColor="#17237A" />
+                </linearGradient>
+                <linearGradient id="phoneScreen" x1="75" y1="40" x2="165" y2="190" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#141829" />
+                  <stop offset="100%" stopColor="#0A0C14" />
+                </linearGradient>
+                <linearGradient id="phoneTile" x1="80" y1="60" x2="160" y2="170" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#FFFFFF" />
+                  <stop offset="55%" stopColor="#D7E2EA" />
+                  <stop offset="100%" stopColor="#BBCCD7" />
+                </linearGradient>
+                <radialGradient id="phoneGloss" cx="0.28" cy="0.18" r="0.7">
+                  <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.55" />
+                  <stop offset="50%" stopColor="#7C93FF" stopOpacity="0.16" />
+                  <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+                </radialGradient>
+              </defs>
+
+              <g transform="rotate(-10 120 120)">
+                <rect x="72" y="26" width="108" height="196" rx="28" fill="url(#phoneDepth)" />
+                <rect x="62" y="16" width="108" height="196" rx="28" fill="url(#phoneBody)" stroke="#D7E2EA" strokeOpacity="0.45" strokeWidth="2.5" />
+                <rect x="64" y="18" width="104" height="192" rx="26" fill="url(#phoneGloss)" />
+                <rect x="72" y="32" width="88" height="164" rx="18" fill="url(#phoneScreen)" stroke="#7C93FF" strokeOpacity="0.35" strokeWidth="2" />
+                <rect x="102" y="38" width="28" height="6" rx="3" fill="#1E2B7A" />
+
+                <rect x="82" y="56" width="30" height="30" rx="9" fill="url(#phoneTile)" />
+                <rect x="120" y="56" width="30" height="30" rx="9" fill="#3D5AFE" />
+                <rect x="82" y="94" width="30" height="30" rx="9" fill="#7C93FF" />
+                <rect x="120" y="94" width="30" height="30" rx="9" fill="url(#phoneTile)" />
+                <rect x="82" y="134" width="68" height="10" rx="5" fill="#7C93FF" fillOpacity="0.8" />
+                <rect x="82" y="152" width="46" height="10" rx="5" fill="#BBCCD7" fillOpacity="0.55" />
+                <rect x="104" y="182" width="24" height="5" rx="2.5" fill="#D7E2EA" fillOpacity="0.6" />
+
+                <circle cx="88" cy="62" r="3" fill="#FFFFFF" fillOpacity="0.8" />
+                <circle cx="126" cy="100" r="3" fill="#FFFFFF" fillOpacity="0.8" />
+              </g>
+            </svg>
+          </div>
         </FadeIn>
       </div>
 
