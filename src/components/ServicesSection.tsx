@@ -1,40 +1,49 @@
 import React from 'react';
+import type { LucideIcon } from 'lucide-react';
+import { Server, Terminal, Gamepad2, Globe, Smartphone } from 'lucide-react';
 import { FadeIn } from './FadeIn';
+import { GlassIcon } from './GlassIcon';
 
 interface InterestItem {
   id: string;
   name: string;
   description: string;
+  icon: LucideIcon;
 }
 
 const INTERESTS: InterestItem[] = [
   {
     id: '01',
     name: 'Java & Backend Architecture',
+    icon: Server,
     description:
       'Designing robust system architectures, object-oriented solutions, data structures, and enterprise backend logic with Java.',
   },
   {
     id: '02',
     name: 'Python & Systems / Scripting',
+    icon: Terminal,
     description:
       'Writing efficient algorithms, backend services, automated scripts, and exploring data pipelines and computational tools with Python.',
   },
   {
     id: '03',
     name: 'Game Development (Godot Engine)',
+    icon: Gamepad2,
     description:
       'Building 2D and 3D gameplay systems, state machines, custom physics, and interactive mechanics using the Godot Engine.',
   },
   {
     id: '04',
     name: 'Web Engineering (React & ASP.NET)',
+    icon: Globe,
     description:
       'Crafting dynamic, responsive frontends in React paired with scalable, secure RESTful web APIs built with ASP.NET Core.',
   },
   {
     id: '05',
     name: 'Mobile Development (Flutter) & SQL',
+    icon: Smartphone,
     description:
       'Engineering sleek cross-platform Android & iOS apps with Flutter and Dart, backed by structured relational databases and SQL.',
   },
@@ -90,6 +99,11 @@ export const ServicesSection: React.FC = () => {
                   >
                     {service.description}
                   </p>
+                </div>
+
+                {/* Glass icon */}
+                <div className="hidden sm:block glass-icon-hover">
+                  <GlassIcon icon={service.icon} size={112} />
                 </div>
               </div>
             </FadeIn>

@@ -177,9 +177,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onContactClick }) => {
               href={SITE.linkedin}
               target="_blank"
             />
-            {SITE.resumeUrl && (
-              <ContactButton label="Resume" href={SITE.resumeUrl} target="_blank" />
-            )}
           </div>
         </FadeIn>
 
