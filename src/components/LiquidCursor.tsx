@@ -87,10 +87,16 @@ export const LiquidCursor: React.FC = () => {
 
       if (interactiveEl) {
         const cursorData = interactiveEl.getAttribute('data-cursor');
+        // Only small controls get the magnetic pull. Pulling a whole card makes it
+        // fight its own hover animation and looks like stutter.
+        const magneticAttr = interactiveEl.getAttribute('data-magnetic');
+        const elRect = interactiveEl.getBoundingClientRect();
+        const isSmall = elRect.width <= 260 && elRect.height <= 90;
         const isMagnetic =
-          interactiveEl.getAttribute('data-magnetic') === 'true' ||
-          interactiveEl.tagName === 'BUTTON' ||
-          interactiveEl.tagName === 'A';
+          magneticAttr === 'true' ||
+          (magneticAttr !== 'false' &&
+            isSmall &&
+            (interactiveEl.tagName === 'BUTTON' || interactiveEl.tagName === 'A'));
 
         if (cursorData && cursorData !== 'pointer') {
           cursorModeRef.current = 'badge';
@@ -103,7 +109,7 @@ export const LiquidCursor: React.FC = () => {
         }
 
         if (isMagnetic) {
-          const rect = interactiveEl.getBoundingClientRect();
+          const rect = elRect;
           const centerX = rect.left + rect.width / 2;
           const centerY = rect.top + rect.height / 2;
           const distX = e.clientX - centerX;
@@ -117,7 +123,7 @@ export const LiquidCursor: React.FC = () => {
             x: centerX + distX * 0.35,
             y: centerY + distY * 0.35,
           };
-        } else if (activeMagneticEl.current && activeMagneticEl.current !== interactiveEl) {
+        } else if (activeMagneticEl.current) {
           resetMagneticElement(activeMagneticEl.current);
           activeMagneticEl.current = null;
         }
