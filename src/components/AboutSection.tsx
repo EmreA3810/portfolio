@@ -7,7 +7,8 @@ import { SITE } from '../config/site';
 const CORNER_ICONS = [
   {
     src: '/icons/terminal.webp',
-    position: 'top-[3%] left-[2%] sm:left-[3%] md:left-[4%] w-[95px] sm:w-[125px] md:w-[160px] lg:w-[195px] xl:w-[210px] 2xl:w-[285px]',
+    position: 'top-[3%] left-[2%] sm:left-[3%] md:left-[4%]',
+    width: 'clamp(90px, 14.8vw, 285px)',
     delay: 0.1,
     fromLeft: true,
     tilt: '-rotate-12 hover:-rotate-6',
@@ -15,7 +16,8 @@ const CORNER_ICONS = [
   },
   {
     src: '/icons/gamepad.webp',
-    position: 'top-[3%] right-[2%] sm:right-[3%] md:right-[4%] w-[100px] sm:w-[135px] md:w-[170px] lg:w-[210px] xl:w-[225px] 2xl:w-[300px]',
+    position: 'top-[3%] right-[2%] sm:right-[3%] md:right-[4%]',
+    width: 'clamp(95px, 15.6vw, 300px)',
     delay: 0.15,
     fromLeft: false,
     tilt: 'rotate-12 hover:rotate-6',
@@ -23,7 +25,8 @@ const CORNER_ICONS = [
   },
   {
     src: '/icons/braces.webp',
-    position: 'bottom-[6%] left-[3%] sm:left-[6%] md:left-[8%] w-[80px] sm:w-[105px] md:w-[130px] lg:w-[155px] xl:w-[185px] 2xl:w-[230px]',
+    position: 'bottom-[6%] left-[3%] sm:left-[6%] md:left-[8%]',
+    width: 'clamp(75px, 12vw, 230px)',
     delay: 0.25,
     fromLeft: true,
     tilt: '-rotate-12 hover:-rotate-6',
@@ -31,7 +34,8 @@ const CORNER_ICONS = [
   },
   {
     src: '/icons/thunderbolt.webp',
-    position: 'bottom-[6%] right-[4%] sm:right-[7%] md:right-[9%] w-[75px] sm:w-[100px] md:w-[125px] lg:w-[150px] xl:w-[185px] 2xl:w-[230px]',
+    position: 'bottom-[6%] right-[4%] sm:right-[7%] md:right-[9%]',
+    width: 'clamp(70px, 12vw, 230px)',
     delay: 0.3,
     fromLeft: false,
     tilt: 'rotate-12 hover:rotate-6',
@@ -54,7 +58,12 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onContactClick }) =>
     >
       {/* 4 decorative glass objects in the corners */}
       {CORNER_ICONS.map((icon) => (
-        <div key={icon.src} className={`absolute z-10 ${icon.position}`} aria-hidden="true">
+        <div
+          key={icon.src}
+          className={`absolute z-10 ${icon.position}`}
+          style={{ width: icon.width }}
+          aria-hidden="true"
+        >
           <FadeIn delay={icon.delay} x={icon.fromLeft ? -80 : 80} y={0} duration={0.9}>
             <div className={`relative glass-float ${icon.floatDelay}`}>
               {/* soft coloured glow behind the glass */}
