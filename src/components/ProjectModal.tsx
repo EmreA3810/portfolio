@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X } from 'lucide-react';
+import { X, Github, ExternalLink } from 'lucide-react';
 import { ProjectData } from './ProjectCard';
 import { ContactButton } from './ContactButton';
 import { useModal } from '../hooks/useModal';
@@ -57,6 +57,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
             <span
               className="font-black text-[#D7E2EA] leading-none select-none tracking-tighter"
               style={{ fontSize: 'clamp(2rem, 5vw, 4rem)' }}
+              aria-hidden="true"
             >
               {project.number}
             </span>
@@ -78,32 +79,45 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
             </div>
           </div>
 
-          {/* Showcase Gallery */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
-            <div className="rounded-[28px] overflow-hidden bg-black/40 border border-white/10">
-              <img
-                src={project.col2Image}
-                alt={project.title}
-                className="w-full h-[320px] object-cover"
-              />
+          {/* Description */}
+          {project.description && (
+            <p className="text-[#D7E2EA]/80 font-light leading-relaxed text-sm sm:text-base max-w-3xl mb-6">
+              {project.description}
+            </p>
+          )}
+
+          {/* Screenshots */}
+          {project.images.length > 0 && (
+            <div className={`grid grid-cols-1 gap-4 mb-8 ${project.images.length > 1 ? 'md:grid-cols-2' : ''}`}>
+              {project.images.map((src, i) => (
+                <div
+                  key={src}
+                  className={`rounded-[28px] overflow-hidden bg-black/40 border border-white/10 ${
+                    project.images.length === 3 && i === 0 ? 'md:row-span-2' : ''
+                  }`}
+                >
+                  <img
+                    src={src}
+                    alt={`${project.title} screenshot ${i + 1}`}
+                    className="w-full h-full max-h-[420px] object-cover"
+                    loading="lazy"
+                  />
+                </div>
+              ))}
             </div>
-            <div className="flex flex-col gap-4">
-              <div className="rounded-[28px] overflow-hidden bg-black/40 border border-white/10">
-                <img
-                  src={project.col1TopImage}
-                  alt={project.title}
-                  className="w-full h-[152px] object-cover"
-                />
-              </div>
-              <div className="rounded-[28px] overflow-hidden bg-black/40 border border-white/10">
-                <img
-                  src={project.col1BottomImage}
-                  alt={project.title}
-                  className="w-full h-[152px] object-cover"
-                />
-              </div>
-            </div>
-          </div>
+          )}
+
+          {/* Highlights */}
+          {project.highlights && project.highlights.length > 0 && (
+            <ul className="mb-8 space-y-2 text-sm sm:text-base font-light text-[#D7E2EA]/85">
+              {project.highlights.map((item) => (
+                <li key={item} className="flex gap-3">
+                  <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[#7C93FF] shrink-0" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          )}
 
           {/* Tools & Details */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-5 rounded-2xl bg-white/[0.03] border border-white/5 mb-8">
@@ -134,7 +148,31 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
           </div>
 
           {/* Bottom actions */}
-          <div className="flex flex-wrap items-center justify-end gap-4 pt-4 border-t border-white/10">
+          <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/10">
+            <div className="flex flex-wrap items-center gap-4 text-sm">
+              {project.githubUrl && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-[#7C93FF] hover:text-white transition-colors"
+                >
+                  <Github className="w-4 h-4" aria-hidden="true" />
+                  Source code
+                </a>
+              )}
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-[#7C93FF] hover:text-white transition-colors"
+                >
+                  <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                  Live demo
+                </a>
+              )}
+            </div>
             <ContactButton
               label="Contact Emre"
               onClick={() => {

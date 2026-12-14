@@ -6,20 +6,24 @@ interface ProjectsSectionProps {
   onSelectProject?: (project: ProjectData) => void;
 }
 
+/**
+ * TODO(Emre): fill in description, highlights, githubUrl/liveUrl and images for each project.
+ * Put screenshots in public/projects/<project-folder>/ and list them in `images`
+ * (1-3 images look best; WebP or JPG around 1600px wide).
+ */
 const PROJECTS: ProjectData[] = [
   {
     id: 'project-1',
     number: '01',
     title: 'Full-Stack Web Platform',
     category: 'React • ASP.NET Core • SQL',
-    role: 'Full-Stack Software Development',
+    role: 'Full-Stack Development',
     tools: 'React, ASP.NET Core, SQL, REST APIs',
-    col1TopImage:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055344_5eff02e0-87a5-41ce-b64f-eb08da8f33db.png&w=1280&q=85',
-    col1BottomImage:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055431_11d841fd-8b41-46a5-82e4-b04f2407a7d8.png&w=1280&q=85',
-    col2Image:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055451_e317bf2d-28d4-48cc-86b0-6f72f25b6327.png&w=1280&q=85',
+    description: undefined,
+    highlights: [],
+    images: [],
+    githubUrl: undefined,
+    liveUrl: undefined,
   },
   {
     id: 'project-2',
@@ -28,41 +32,38 @@ const PROJECTS: ProjectData[] = [
     category: 'Flutter • Dart • REST API',
     role: 'Mobile Application Development',
     tools: 'Flutter, Dart, REST API, SQL',
-    col1TopImage:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055654_911201c5-36d9-4bc6-bac7-331adfce159f.png&w=1280&q=85',
-    col1BottomImage:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055723_5ceda0b8-d9c2-4665-b2e3-83ba19ba76d1.png&w=1280&q=85',
-    col2Image:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055753_adc5dcbd-a8e6-49c0-b43a-9b030d835cea.png&w=1280&q=85',
+    description: undefined,
+    highlights: [],
+    images: [],
+    githubUrl: undefined,
+    liveUrl: undefined,
   },
   {
     id: 'project-3',
     number: '03',
     title: 'Godot Engine Game Prototype',
-    category: 'Godot • Python / GDScript • Game Dev',
-    role: 'Game Systems & Gameplay Programming',
+    category: 'Godot • GDScript • Game Dev',
+    role: 'Gameplay Programming',
     tools: 'Godot Engine, GDScript, Python',
-    col1TopImage:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055759_963cfb0b-4bd1-4b0f-9d0a-09bd6cf95b2f.png&w=1280&q=85',
-    col1BottomImage:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_060108_438f781a-9846-4dcc-89ab-c4e6cb830f5b.png&w=1280&q=85',
-    col2Image:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055818_9d062121-ad7e-46b9-999a-1a6a692ef1ee.png&w=1280&q=85',
+    description: undefined,
+    highlights: [],
+    images: [],
+    githubUrl: undefined,
+    liveUrl: undefined,
   },
   {
     id: 'project-4',
     number: '04',
-    title: 'Focus App — Mobile Project',
-    category: 'Mobile Project • Flutter',
-    status: 'In Progress / Coming Soon',
-    role: 'Mobile App Architecture & UI Development',
-    tools: 'Flutter, Dart, Local Storage & SQL',
-    col1TopImage:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055654_911201c5-36d9-4bc6-bac7-331adfce159f.png&w=1280&q=85',
-    col1BottomImage:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055344_5eff02e0-87a5-41ce-b64f-eb08da8f33db.png&w=1280&q=85',
-    col2Image:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055753_adc5dcbd-a8e6-49c0-b43a-9b030d835cea.png&w=1280&q=85',
+    title: 'Focus App',
+    category: 'Flutter • Mobile',
+    status: 'In Progress',
+    role: 'Mobile App Architecture & UI',
+    tools: 'Flutter, Dart, Local Storage, SQL',
+    description: undefined,
+    highlights: [],
+    images: [],
+    githubUrl: undefined,
+    liveUrl: undefined,
   },
 ];
 
@@ -81,7 +82,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
           Projects
         </h2>
         <p className="text-[#D7E2EA]/60 font-light text-sm sm:text-base max-w-xl mx-auto mt-4">
-          Software engineering & game development projects in active progress, Abdullah Gül University. Source code repositories and live deployments will be uploaded here.
+          Things I have built in web, mobile and game development. Open a card for details and links.
         </p>
       </FadeIn>
 
