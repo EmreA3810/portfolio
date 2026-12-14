@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   LIQUID / MAGNETIC CURSOR CONFIGURATION (CSS VARIABLES)
+   ========================================================================== */
+:root {
+  --cursor-size: 16px;
+  --cursor-hover-size: 88px;
+  --cursor-pointer-size: 32px;
+  --cursor-ease: 0.18;
+  --cursor-trail-ease: 0.10;
+  --cursor-squash-max: 0.35;
+  --cursor-blur: 12px;
+  --cursor-font: 'Kanit', sans-serif;
+  --cursor-bg: #FFFFFF;
+  --cursor-badge-bg: rgba(255, 255, 255, 0.15);
+  --cursor-badge-border: rgba(255, 255, 255, 0.35);
+  --cursor-badge-text: #FFFFFF;
+  --cursor-badge-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body, #root {
+    background-color: #0C0C0C;
+    color: #D7E2EA;
+    font-family: 'Kanit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    min-height: 100%;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: rgba(61, 90, 254, 0.35);
+    color: #FFFFFF;
+  }
+}
+
+/* Hide native system cursor on desktop when single glass cursor is active */
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor [data-cursor],
+  body.has-custom-cursor [data-magnetic] {
+    cursor: none !important;
+  }
+
+  body.has-custom-cursor input,
+  body.has-custom-cursor textarea,
+  body.has-custom-cursor select {
+    cursor: text !important;
+  }
+}
+
+.hero-heading {
+  background: linear-gradient(180deg, #646973 0%, #BBCCD7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes computer-caret-blink {
+  0%, 46% {
+    opacity: 1;
+  }
+  50%, 96% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.computer-caret-blink {
+  animation: computer-caret-blink 1.05s ease-in-out infinite;
+}
+
+/* Custom smooth scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0C0C0C;
+}
+::-webkit-scrollbar-thumb {
+  background: #23272F;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3A3F4C;
+}
