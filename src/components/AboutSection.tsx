@@ -62,7 +62,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onContactClick }) =>
                 alt=""
                 loading="lazy"
                 draggable={false}
-                className={`w-full h-auto select-none drop-shadow-[0_18px_30px_rgba(124,147,255,0.18)] transition-transform duration-500 hover:scale-105 ${icon.tilt}`}
+                className={`w-full h-auto select-none transition-transform duration-500 hover:scale-105 ${icon.tilt}`}
               />
             </div>
           </FadeIn>

@@ -85,7 +85,7 @@ export const Footer: React.FC<FooterProps> = ({ onContactClick }) => {
             </div>
             <div className="hidden lg:block self-center pr-8" aria-hidden="true">
               <div className="glass-float">
-                <img src="/icons/plane.webp" alt="" loading="lazy" draggable={false} className="w-[220px] h-auto -rotate-6 drop-shadow-[0_18px_30px_rgba(124,147,255,0.18)]" />
+                <img src="/icons/plane.webp" alt="" loading="lazy" draggable={false} className="w-[220px] h-auto -rotate-6" />
               </div>
             </div>
           </div>
