@@ -53,7 +53,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
           </button>
 
           {/* Top Information */}
-          <div className="flex flex-wrap items-center gap-4 mb-6">
+          <div className="flex flex-wrap items-center gap-4 mb-6 pr-12">
             <span
               className="font-black text-[#D7E2EA] leading-none select-none tracking-tighter"
               style={{ fontSize: 'clamp(2rem, 5vw, 4rem)' }}
