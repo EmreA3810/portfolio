@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import { ArrowUpRight, Copy, Check, Mail, Send, Linkedin, Github } from 'lucide-react';
-import { GlassIcon } from './GlassIcon';
 import { copyTextToClipboard } from '../utils/clipboard';
 import { SITE } from '../config/site';
 
@@ -17,7 +16,7 @@ interface ContactLinkCardProps {
   text: string;
 }
 
-const ContactLinkCard: React.FC<ContactLinkCardProps> = ({ href, icon, label, title, text }) => (
+const ContactLinkCard: React.FC<ContactLinkCardProps> = ({ href, icon: Icon, label, title, text }) => (
   <a
     href={href}
     target="_blank"
@@ -25,9 +24,9 @@ const ContactLinkCard: React.FC<ContactLinkCardProps> = ({ href, icon, label, ti
     className="contact-card group relative flex flex-col gap-5 p-6 rounded-3xl border border-white/10 bg-white/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C93FF]"
   >
     <div className="flex items-start justify-between">
-      <div className="glass-icon-hover">
-        <GlassIcon icon={icon} size={56} tone="dark" />
-      </div>
+      <span className="inline-flex items-center justify-center w-12 h-12 rounded-2xl border border-white/10 bg-white/[0.04] text-[#7C93FF]">
+        <Icon className="w-5 h-5" />
+      </span>
       <ArrowUpRight className="w-5 h-5 text-white/40 transition-all duration-300 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
     </div>
     <div>
@@ -78,9 +77,7 @@ export const Footer: React.FC<FooterProps> = ({ onContactClick }) => {
               <h2 className="hero-heading text-5xl sm:text-7xl md:text-8xl font-black uppercase tracking-tight leading-[0.9]">
                 Let&apos;s build
                 <br />
-                <span className="bg-gradient-to-r from-[#7C93FF] via-[#B6C4FF] to-[#FFB3D1] bg-clip-text text-transparent">
-                  something.
-                </span>
+                something.
               </h2>
               <p className="text-[#D7E2EA]/65 max-w-xl font-light text-sm sm:text-base mt-6 leading-relaxed">
                 I&apos;m a {SITE.department} student at {SITE.university}, looking for a software
@@ -89,18 +86,15 @@ export const Footer: React.FC<FooterProps> = ({ onContactClick }) => {
                 Write to me.
               </p>
             </div>
-            <div className="glass-icon-hover hidden lg:block self-center pr-6">
-              <GlassIcon icon={Send} size={170} tone="dark" />
-            </div>
           </div>
 
           {/* Contact options */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-12">
             <div className="contact-card group relative flex flex-col gap-5 p-6 rounded-3xl border border-white/10 bg-white/[0.03]">
               <div className="flex items-start justify-between">
-                <div className="glass-icon-hover">
-                  <GlassIcon icon={Mail} size={56} tone="dark" />
-                </div>
+                <span className="inline-flex items-center justify-center w-12 h-12 rounded-2xl border border-white/10 bg-white/[0.04] text-[#7C93FF]">
+                  <Mail className="w-5 h-5" />
+                </span>
                 <button
                   type="button"
                   onClick={handleCopyEmail}

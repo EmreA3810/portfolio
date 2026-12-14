@@ -95,36 +95,6 @@
   background: #3A3F4C;
 }
 
-/* 3D glass icons: gentle float, tilt toward the viewer on hover */
-@keyframes glass-float {
-  0%, 100% { transform: translateY(0) rotate(-2deg); }
-  50% { transform: translateY(-6px) rotate(2deg); }
-}
-
-.glass-icon-hover {
-  perspective: 600px;
-}
-
-.glass-icon-hover .glass-icon {
-  animation: glass-float 6s ease-in-out infinite;
-}
-
-.glass-icon-hover > .glass-icon {
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.group:hover .glass-icon-hover > .glass-icon,
-.glass-icon-hover:hover > .glass-icon {
-  animation-play-state: paused;
-  transform: rotateY(-18deg) rotateX(10deg) scale(1.08);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .glass-icon-hover .glass-icon {
-    animation: none;
-  }
-}
-
 /* Contact cards: lift and glow on hover */
 .contact-card {
   transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s, background-color 0.3s, box-shadow 0.4s;
