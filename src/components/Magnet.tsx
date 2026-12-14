@@ -1,4 +1,4 @@
-import React, { useRef, useEffect, useState, useCallback } from 'react';
+import React, { useEffect, useRef } from 'react';
 
 interface MagnetProps {
   children: React.ReactNode;
@@ -9,6 +9,10 @@ interface MagnetProps {
   className?: string;
 }
 
+/**
+ * Pulls its children toward the pointer when the pointer is within `padding` px.
+ * Writes the transform straight to the DOM so mouse movement never re-renders React.
+ */
 export const Magnet: React.FC<MagnetProps> = ({
   children,
   padding = 150,
@@ -18,56 +22,55 @@ export const Magnet: React.FC<MagnetProps> = ({
   className = '',
 }) => {
   const elementRef = useRef<HTMLDivElement>(null);
-  const [position, setPosition] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
-  const [isActive, setIsActive] = useState<boolean>(false);
-
-  const handleMouseMove = useCallback((e: MouseEvent) => {
-    if (!elementRef.current) return;
-
-    const rect = elementRef.current.getBoundingClientRect();
-    const centerX = rect.left + rect.width / 2;
-    const centerY = rect.top + rect.height / 2;
-
-    const withinX =
-      e.clientX >= rect.left - padding && e.clientX <= rect.right + padding;
-    const withinY =
-      e.clientY >= rect.top - padding && e.clientY <= rect.bottom + padding;
-
-    if (withinX && withinY) {
-      const offsetX = (e.clientX - centerX) / strength;
-      const offsetY = (e.clientY - centerY) / strength;
-      setIsActive(true);
-      setPosition({ x: offsetX, y: offsetY });
-    } else {
-      setIsActive(false);
-      setPosition({ x: 0, y: 0 });
-    }
-  }, [padding, strength]);
-
-  const handleMouseLeave = useCallback(() => {
-    setIsActive(false);
-    setPosition({ x: 0, y: 0 });
-  }, []);
 
   useEffect(() => {
+    const el = elementRef.current;
+    if (!el) return;
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+    let isActive = false;
+
+    const reset = () => {
+      if (!isActive) return;
+      isActive = false;
+      el.style.transition = inactiveTransition;
+      el.style.transform = 'translate3d(0px, 0px, 0)';
+    };
+
+    const handleMouseMove = (e: MouseEvent) => {
+      const rect = el.getBoundingClientRect();
+      const within =
+        e.clientX >= rect.left - padding &&
+        e.clientX <= rect.right + padding &&
+        e.clientY >= rect.top - padding &&
+        e.clientY <= rect.bottom + padding;
+
+      if (!within) {
+        reset();
+        return;
+      }
+
+      const offsetX = (e.clientX - (rect.left + rect.width / 2)) / strength;
+      const offsetY = (e.clientY - (rect.top + rect.height / 2)) / strength;
+      isActive = true;
+      el.style.transition = activeTransition;
+      el.style.transform = `translate3d(${offsetX}px, ${offsetY}px, 0)`;
+    };
+
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    window.addEventListener('mouseleave', handleMouseLeave);
+    document.addEventListener('mouseleave', reset);
 
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('mouseleave', handleMouseLeave);
+      document.removeEventListener('mouseleave', reset);
     };
-  }, [handleMouseMove, handleMouseLeave]);
+  }, [padding, strength, activeTransition, inactiveTransition]);
 
   return (
     <div
       ref={elementRef}
       className={`inline-block ${className}`}
-      style={{
-        transform: `translate3d(${position.x}px, ${position.y}px, 0)`,
-        transition: isActive ? activeTransition : inactiveTransition,
-        willChange: 'transform',
-      }}
+      style={{ transform: 'translate3d(0px, 0px, 0)', willChange: 'transform' }}
     >
       {children}
     </div>

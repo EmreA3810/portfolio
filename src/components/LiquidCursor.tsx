@@ -27,6 +27,8 @@ export const LiquidCursor: React.FC = () => {
   const isVisible = useRef(false);
   const activeMagneticEl = useRef<HTMLElement | null>(null);
   const animationFrameId = useRef<number | null>(null);
+  // Mirrors cursorMode so the render loop can read it without re-subscribing listeners.
+  const cursorModeRef = useRef<'default' | 'pointer' | 'badge'>('default');
 
   // Check device capabilities (desktop mouse only)
   useEffect(() => {
@@ -91,9 +93,11 @@ export const LiquidCursor: React.FC = () => {
           interactiveEl.tagName === 'A';
 
         if (cursorData && cursorData !== 'pointer') {
+          cursorModeRef.current = 'badge';
           setCursorMode('badge');
           setActiveLabel(cursorData);
         } else {
+          cursorModeRef.current = 'pointer';
           setCursorMode('pointer');
           setActiveLabel('');
         }
@@ -118,6 +122,7 @@ export const LiquidCursor: React.FC = () => {
           activeMagneticEl.current = null;
         }
       } else {
+        cursorModeRef.current = 'default';
         setCursorMode('default');
         setActiveLabel('');
 
@@ -177,7 +182,7 @@ export const LiquidCursor: React.FC = () => {
 
         let stretch = 0;
         let rotAngle = 0;
-        if (cursorMode === 'default') {
+        if (cursorModeRef.current === 'default') {
           stretch = Math.min(speed * 0.003, maxStretch);
           rotAngle = angle;
         }
@@ -211,7 +216,7 @@ export const LiquidCursor: React.FC = () => {
         resetMagneticElement(activeMagneticEl.current);
       }
     };
-  }, [isSupported, cursorMode]);
+  }, [isSupported]);
 
   if (!isSupported) {
     return null;
