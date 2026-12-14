@@ -10,7 +10,7 @@ const CORNER_ICONS = [
     position: 'top-[4%] left-[2%] sm:left-[3%] md:left-[5%] w-[95px] sm:w-[130px] md:w-[150px] lg:w-[185px]',
     delay: 0.1,
     fromLeft: true,
-    tilt: '-rotate-6 hover:-rotate-3',
+    tilt: '-rotate-12 hover:-rotate-6',
     floatDelay: '',
   },
   {
@@ -18,7 +18,7 @@ const CORNER_ICONS = [
     position: 'top-[4%] right-[2%] sm:right-[3%] md:right-[5%] w-[105px] sm:w-[140px] md:w-[165px] lg:w-[205px]',
     delay: 0.15,
     fromLeft: false,
-    tilt: 'rotate-6 hover:rotate-3',
+    tilt: 'rotate-12 hover:rotate-6',
     floatDelay: '[animation-delay:-1.5s]',
   },
   {
@@ -26,7 +26,7 @@ const CORNER_ICONS = [
     position: 'bottom-[8%] left-[4%] sm:left-[7%] md:left-[10%] w-[80px] sm:w-[110px] md:w-[140px]',
     delay: 0.25,
     fromLeft: true,
-    tilt: 'rotate-6 hover:rotate-3',
+    tilt: '-rotate-12 hover:-rotate-6',
     floatDelay: '[animation-delay:-3s]',
   },
   {
@@ -34,7 +34,7 @@ const CORNER_ICONS = [
     position: 'bottom-[8%] right-[5%] sm:right-[8%] md:right-[11%] w-[65px] sm:w-[90px] md:w-[115px]',
     delay: 0.3,
     fromLeft: false,
-    tilt: '-rotate-6 hover:-rotate-3',
+    tilt: 'rotate-12 hover:rotate-6',
     floatDelay: '[animation-delay:-4.5s]',
   },
 ];
