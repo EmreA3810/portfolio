@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ExternalLink, Sparkles } from 'lucide-react';
+import { X } from 'lucide-react';
 import { ProjectData } from './ProjectCard';
 import { ContactButton } from './ContactButton';
 
@@ -126,17 +126,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
           </div>
 
           {/* Bottom actions */}
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/10">
-            <button
-              onClick={() => {
-                onClose();
-                onContactClick();
-              }}
-              className="inline-flex items-center gap-2 text-sm text-[#7C93FF] hover:text-white transition-colors cursor-pointer"
-            >
-              <Sparkles className="w-4 h-4 text-[#3D5AFE]" />
-              Want a project like this? Let&apos;s talk
-            </button>
+          <div className="flex flex-wrap items-center justify-end gap-4 pt-4 border-t border-white/10">
             <ContactButton
               label="Contact Emre"
               onClick={() => {

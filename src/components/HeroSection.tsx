@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { FadeIn } from './FadeIn';
 import { Magnet } from './Magnet';
 import { ContactButton } from './ContactButton';
+import { SITE } from '../config/site';
 import { Hero3D } from './Hero3D';
 
 interface HeroSectionProps {
@@ -168,13 +169,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onContactClick }) => {
             className="text-[#D7E2EA] font-light uppercase tracking-wide leading-snug max-w-[160px] sm:max-w-[220px] md:max-w-[280px]"
             style={{ fontSize: 'clamp(0.75rem, 1.3vw, 1.35rem)' }}
           >
-            Computer Engineering Student, Abdullah Gül University
+            {SITE.department} Student, {SITE.university}
           </p>
-          <ContactButton
-            label="LinkedIn"
-            href="https://www.linkedin.com/in/emreakdağ"
-            target="_blank"
-          />
+          <div className="flex flex-wrap items-center gap-3">
+            <ContactButton
+              label="LinkedIn"
+              href={SITE.linkedin}
+              target="_blank"
+            />
+            {SITE.resumeUrl && (
+              <ContactButton label="Resume" href={SITE.resumeUrl} target="_blank" />
+            )}
+          </div>
         </FadeIn>
 
         {/* Right Contact Button */}

@@ -1,4 +1,3 @@
-export const EMAIL_ADDRESS = 'emreakdag278@gmail.com';
 
 function fallbackExecCopy(text: string): boolean {
   try {

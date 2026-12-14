@@ -2,6 +2,7 @@ import React from 'react';
 import { FadeIn } from './FadeIn';
 import { AnimatedText } from './AnimatedText';
 import { ContactButton } from './ContactButton';
+import { SITE } from '../config/site';
 
 interface AboutSectionProps {
   onContactClick?: () => void;
@@ -465,7 +466,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onContactClick }) =>
             />
             <ContactButton
               label="GitHub"
-              href="https://github.com/EmreA3810"
+              href={SITE.github}
               target="_blank"
             />
           </div>

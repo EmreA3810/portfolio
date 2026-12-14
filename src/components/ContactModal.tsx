@@ -2,7 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, CheckCircle2, Mail, Sparkles, Copy, Check } from 'lucide-react';
 import { ContactButton } from './ContactButton';
-import { EMAIL_ADDRESS, copyTextToClipboard } from '../utils/clipboard';
+import { copyTextToClipboard } from '../utils/clipboard';
+import { SITE } from '../config/site';
 
 interface ContactModalProps {
   isOpen: boolean;
@@ -24,7 +25,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
   }, []);
 
   const handleCopyEmail = () => {
-    void copyTextToClipboard(EMAIL_ADDRESS);
+    void copyTextToClipboard(SITE.email);
     setCopiedEmail(true);
     if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
     copyTimerRef.current = window.setTimeout(() => setCopiedEmail(false), 2000);
@@ -43,9 +44,8 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
       message.trim(),
     ].filter(Boolean);
     const body = encodeURIComponent(bodyLines.join('\n'));
-    const mailtoUrl = `mailto:emreakdag278@gmail.com?subject=${subject}&body=${body}`;
+    const mailtoUrl = `mailto:${SITE.email}?subject=${subject}&body=${body}`;
 
-    // Trigger native mail client addressed to emreakdag278@gmail.com
     const mailLink = document.createElement('a');
     mailLink.href = mailtoUrl;
     document.body.appendChild(mailLink);
@@ -103,7 +103,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
                   Opening Your Mail App!
                 </h3>
                 <p className="text-[#D7E2EA]/70 max-w-sm font-light">
-                  Your message to <span className="text-white font-normal">{EMAIL_ADDRESS}</span> is ready to send. Thanks for reaching out!
+                  Your message to <span className="text-white font-normal">{SITE.email}</span> is ready to send. Thanks for reaching out!
                 </p>
               </div>
             ) : (
@@ -167,11 +167,11 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
                   <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
                     <div className="flex flex-wrap items-center gap-2.5">
                       <a
-                        href={`mailto:${EMAIL_ADDRESS}`}
+                        href={`mailto:${SITE.email}`}
                         className="text-xs text-[#7C93FF] hover:text-white transition-colors flex items-center gap-1.5 font-light"
                       >
                         <Mail className="w-3.5 h-3.5" />
-                        {EMAIL_ADDRESS}
+                        {SITE.email}
                       </a>
                       <button
                         type="button"

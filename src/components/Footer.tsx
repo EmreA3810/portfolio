@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ContactButton } from './ContactButton';
 import { ArrowUpRight, Copy, Check, Mail } from 'lucide-react';
-import { EMAIL_ADDRESS, copyTextToClipboard } from '../utils/clipboard';
+import { copyTextToClipboard } from '../utils/clipboard';
+import { SITE } from '../config/site';
 
 interface FooterProps {
   onContactClick: () => void;
@@ -23,7 +24,7 @@ export const Footer: React.FC<FooterProps> = ({ onContactClick }) => {
   };
 
   const handleCopyEmail = () => {
-    void copyTextToClipboard(EMAIL_ADDRESS);
+    void copyTextToClipboard(SITE.email);
     setCopiedEmail(true);
     if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
     copyTimerRef.current = window.setTimeout(() => setCopiedEmail(false), 2000);
@@ -36,20 +37,22 @@ export const Footer: React.FC<FooterProps> = ({ onContactClick }) => {
         <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-8 pb-12 border-b border-white/10">
           <div>
             <span className="text-xs font-medium uppercase tracking-widest text-[#7C93FF] block mb-3">
-              Ready for the next level?
+              Open to opportunities
             </span>
             <h2 className="hero-heading text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight leading-none">
-              Let&apos;s Create Together
+              Looking for an internship
             </h2>
             <p className="text-[#D7E2EA]/60 max-w-lg font-light text-sm sm:text-base mt-4 leading-relaxed">
-              Open to software engineering internships, backend &amp; full-stack roles, Flutter mobile app development, and indie game dev collaborations.
-            </p>
-            <p className="text-[#D7E2EA]/80 max-w-lg font-light text-sm sm:text-base mt-1.5 leading-relaxed">
-              Contact for projects and opportunities.
+              I&apos;m looking for software engineering internships in backend, full-stack or mobile development. I&apos;m also happy to join indie game projects.
             </p>
           </div>
           <div className="shrink-0 flex flex-col items-start md:items-end gap-3">
-            <ContactButton onClick={onContactClick} label="Get In Touch" />
+            <div className="flex flex-wrap items-center gap-3">
+              <ContactButton onClick={onContactClick} label="Get In Touch" />
+              {SITE.resumeUrl && (
+                <ContactButton label="Resume" href={SITE.resumeUrl} target="_blank" />
+              )}
+            </div>
             <button
               type="button"
               onClick={handleCopyEmail}
@@ -57,7 +60,7 @@ export const Footer: React.FC<FooterProps> = ({ onContactClick }) => {
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#D7E2EA]/25 bg-[#121316] hover:border-[#3D5AFE] hover:bg-[#1A1C22] text-xs sm:text-sm text-[#D7E2EA] transition-colors cursor-pointer"
             >
               <Mail className="w-3.5 h-3.5 text-[#7C93FF]" />
-              <span className="font-light tracking-wide">{EMAIL_ADDRESS}</span>
+              <span className="font-light tracking-wide">{SITE.email}</span>
               <span className="h-3.5 w-[1px] bg-white/15" />
               {copiedEmail ? (
                 <span className="inline-flex items-center gap-1 text-emerald-400 font-medium">
@@ -123,7 +126,7 @@ export const Footer: React.FC<FooterProps> = ({ onContactClick }) => {
             <ul className="space-y-2.5 font-light">
               <li>
                 <a
-                  href="https://www.instagram.com/emreakdag_41/"
+                  href={SITE.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 hover:text-[#7C93FF] transition-colors"
@@ -133,7 +136,7 @@ export const Footer: React.FC<FooterProps> = ({ onContactClick }) => {
               </li>
               <li>
                 <a
-                  href="https://www.linkedin.com/in/emreakdağ"
+                  href={SITE.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 hover:text-[#7C93FF] transition-colors"
@@ -143,7 +146,7 @@ export const Footer: React.FC<FooterProps> = ({ onContactClick }) => {
               </li>
               <li>
                 <a
-                  href="https://github.com/EmreA3810"
+                  href={SITE.github}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 hover:text-[#7C93FF] transition-colors"
