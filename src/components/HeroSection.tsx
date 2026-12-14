@@ -3,7 +3,7 @@ import { FadeIn } from './FadeIn';
 import { Magnet } from './Magnet';
 import { ContactButton } from './ContactButton';
 import { SITE } from '../config/site';
-import { Hero3D } from './Hero3D';
+import { HeroPortrait } from './HeroPortrait';
 
 interface HeroSectionProps {
   onContactClick?: () => void;
@@ -156,7 +156,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onContactClick }) => {
             inactiveTransition="transform 0.6s ease-in-out"
             className="w-full h-full flex items-end justify-center"
           >
-            <Hero3D className="w-full h-full" />
+            <HeroPortrait className="w-full h-full" />
           </Magnet>
         </FadeIn>
       </div>
