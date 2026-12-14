@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import type { LucideIcon } from 'lucide-react';
-import { ArrowUpRight, Copy, Check, Mail, Send, Linkedin, Github } from 'lucide-react';
+import { ArrowUpRight, Copy, Check, Send } from 'lucide-react';
 import { copyTextToClipboard } from '../utils/clipboard';
 import { SITE } from '../config/site';
 
@@ -10,13 +9,13 @@ interface FooterProps {
 
 interface ContactLinkCardProps {
   href: string;
-  icon: LucideIcon;
+  iconSrc: string;
   label: string;
   title: string;
   text: string;
 }
 
-const ContactLinkCard: React.FC<ContactLinkCardProps> = ({ href, icon: Icon, label, title, text }) => (
+const ContactLinkCard: React.FC<ContactLinkCardProps> = ({ href, iconSrc, label, title, text }) => (
   <a
     href={href}
     target="_blank"
@@ -24,9 +23,7 @@ const ContactLinkCard: React.FC<ContactLinkCardProps> = ({ href, icon: Icon, lab
     className="contact-card group relative flex flex-col gap-5 p-6 rounded-3xl border border-white/10 bg-white/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C93FF]"
   >
     <div className="flex items-start justify-between">
-      <span className="inline-flex items-center justify-center w-12 h-12 rounded-2xl border border-white/10 bg-white/[0.04] text-[#7C93FF]">
-        <Icon className="w-5 h-5" />
-      </span>
+      <img src={iconSrc} alt="" aria-hidden="true" loading="lazy" draggable={false} className="h-14 w-auto transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6" />
       <ArrowUpRight className="w-5 h-5 text-white/40 transition-all duration-300 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
     </div>
     <div>
@@ -86,15 +83,18 @@ export const Footer: React.FC<FooterProps> = ({ onContactClick }) => {
                 Write to me.
               </p>
             </div>
+            <div className="hidden lg:block self-center pr-8" aria-hidden="true">
+              <div className="glass-float">
+                <img src="/icons/plane.webp" alt="" loading="lazy" draggable={false} className="w-[220px] h-auto -rotate-6 drop-shadow-[0_18px_30px_rgba(124,147,255,0.18)]" />
+              </div>
+            </div>
           </div>
 
           {/* Contact options */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-12">
             <div className="contact-card group relative flex flex-col gap-5 p-6 rounded-3xl border border-white/10 bg-white/[0.03]">
               <div className="flex items-start justify-between">
-                <span className="inline-flex items-center justify-center w-12 h-12 rounded-2xl border border-white/10 bg-white/[0.04] text-[#7C93FF]">
-                  <Mail className="w-5 h-5" />
-                </span>
+                <img src="/icons/mail.webp" alt="" aria-hidden="true" loading="lazy" draggable={false} className="h-14 w-auto transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6" />
                 <button
                   type="button"
                   onClick={handleCopyEmail}
@@ -130,14 +130,14 @@ export const Footer: React.FC<FooterProps> = ({ onContactClick }) => {
 
             <ContactLinkCard
               href={SITE.linkedin}
-              icon={Linkedin}
+              iconSrc="/icons/linkedin.webp"
               label="LinkedIn"
               title="Connect with me"
               text="My experience, education and what I'm working on now."
             />
             <ContactLinkCard
               href={SITE.github}
-              icon={Github}
+              iconSrc="/icons/github.webp"
               label="GitHub"
               title="Read my code"
               text="Source code for my projects, from web apps to game prototypes."

@@ -108,3 +108,15 @@
 @media (prefers-reduced-motion: reduce) {
   .contact-card:hover { transform: none; }
 }
+
+/* Glass icons: slow float */
+@keyframes glass-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.glass-float {
+  animation: glass-float 6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .glass-float { animation: none; }
+}

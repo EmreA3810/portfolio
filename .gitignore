@@ -7,3 +7,6 @@ coverage/
 .env*
 !.env.example
 .aistudio/
+
+# Original AI-generated icon renders (large); optimized copies live in public/icons
+design/
