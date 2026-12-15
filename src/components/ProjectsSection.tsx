@@ -9,7 +9,7 @@ interface ProjectsSectionProps {
 /**
  * Project list shown on the page, in this order.
  * Screenshots live in public/projects/<project-folder>/.
- * TODO(Emre): fill in projects 03 and 04; add GitHub links once the repos are public.
+ * TODO(Emre): fill in projects 05 and 06 or remove them; add roles for RAG and Karanlık.
  */
 const PROJECTS: ProjectData[] = [
   {
@@ -66,8 +66,49 @@ const PROJECTS: ProjectData[] = [
     liveLabel: 'Play on itch.io',
   },
   {
-    id: 'project-3',
+    id: 'device-manual-rag',
     number: '03',
+    title: 'Device Manual RAG Assistant',
+    category: 'Python • RAG • Local LLM',
+    status: 'Open Source',
+    role: undefined,
+    tools: 'Python, Streamlit, Microsoft Foundry Local, phi-3.5-mini, qwen3-embedding, SQLite',
+    description:
+      'An offline question-answering assistant for device manuals. Upload PDF manuals of phones, TVs or ovens and ask questions in plain language; it finds the relevant pages and answers with a local language model. Nothing leaves the machine: documents, questions and models all stay local.',
+    highlights: [
+      'Retrieval built from scratch: chunked PDFs, embeddings stored as SQLite BLOBs and cosine similarity search, no external vector database',
+      'Hallucination guard: questions below a 0.58 similarity score skip the LLM and are rejected in about 1 second',
+      'Tuned chunk size and top-K with an evaluation script, reaching 6/6 correct answers on the test set',
+      'Streamlit UI with a multi-PDF library, streaming answers, a source and similarity panel and Markdown chat export',
+    ],
+    images: ['/projects/device-manual-rag/chat.webp'],
+    githubUrl: 'https://github.com/EmreA3810/device-manual-rag',
+    liveUrl: undefined,
+  },
+  {
+    id: 'karanlik',
+    number: '04',
+    title: 'Karanlık',
+    category: 'Web Game • HTML5 Canvas • Horror',
+    status: 'Playable in the browser',
+    role: undefined,
+    tools: undefined,
+    description:
+      'A horror maze escape game that runs in the browser. You find keys in pitch-dark labyrinths with only a flashlight that runs on battery, hide from monsters and piece the story together from notes you find on the way to the surface.',
+    highlights: [
+      'Story mode with 10 mazes and 3 save slots, plus endless mode and a daily maze with best times',
+      'Three monster types that sense you differently: one sees your flashlight, one follows sound, one freezes in light',
+      'Stealth tools: throw bottles to lure monsters, hide in closets with limited breath, manage flashlight battery',
+      'Local two-player co-op with separate roles, plus three difficulty levels',
+    ],
+    images: ['/projects/karanlik/gameplay.webp', '/projects/karanlik/menu.webp'],
+    githubUrl: undefined,
+    liveUrl: 'https://karanlikgame.vercel.app/',
+    liveLabel: 'Play now',
+  },
+  {
+    id: 'project-3',
+    number: '05',
     title: 'Full-Stack Web Platform',
     category: 'React • ASP.NET Core • SQL',
     role: 'Full-Stack Development',
@@ -80,7 +121,7 @@ const PROJECTS: ProjectData[] = [
   },
   {
     id: 'project-4',
-    number: '04',
+    number: '06',
     title: 'Flutter Cross-Platform App',
     category: 'Flutter • Dart • REST API',
     role: 'Mobile Application Development',
