@@ -9,7 +9,6 @@ interface ProjectsSectionProps {
 /**
  * Project list shown on the page, in this order.
  * Screenshots live in public/projects/<project-folder>/.
- * TODO(Emre): fill in projects 05 and 06 or remove them; add roles for RAG and Karanlık.
  */
 const PROJECTS: ProjectData[] = [
   {
@@ -18,7 +17,7 @@ const PROJECTS: ProjectData[] = [
     title: 'Ascend',
     category: 'Flutter • Firebase • Android',
     status: 'Live on Google Play',
-    role: 'Mobile app development',
+    role: 'Solo developer: design, development and release',
     tools: 'Flutter, Dart, Firebase',
     description:
       'A gamified productivity app that turns focus sessions and daily habits into an RPG. Every focused minute deals damage to a procrastination boss, finished quests earn XP, coins and loot chests, and your character levels up as you build better habits.',
@@ -71,7 +70,7 @@ const PROJECTS: ProjectData[] = [
     title: 'Device Manual RAG Assistant',
     category: 'Python • RAG • Local LLM',
     status: 'Open Source',
-    role: undefined,
+    role: 'Solo developer',
     tools: 'Python, Streamlit, Microsoft Foundry Local, phi-3.5-mini, qwen3-embedding, SQLite',
     description:
       'An offline question-answering assistant for device manuals. Upload PDF manuals of phones, TVs or ovens and ask questions in plain language; it finds the relevant pages and answers with a local language model. Nothing leaves the machine: documents, questions and models all stay local.',
@@ -89,10 +88,10 @@ const PROJECTS: ProjectData[] = [
     id: 'karanlik',
     number: '04',
     title: 'Karanlık',
-    category: 'Web Game • HTML5 Canvas • Horror',
+    category: 'Vanilla JavaScript • HTML5 Canvas • Web Audio API',
     status: 'Playable in the browser',
-    role: undefined,
-    tools: undefined,
+    role: 'Solo developer',
+    tools: 'Vanilla JavaScript, HTML5 Canvas, Web Audio API',
     description:
       'A horror maze escape game that runs in the browser. You find keys in pitch-dark labyrinths with only a flashlight that runs on battery, hide from monsters and piece the story together from notes you find on the way to the surface.',
     highlights: [
@@ -105,32 +104,6 @@ const PROJECTS: ProjectData[] = [
     githubUrl: undefined,
     liveUrl: 'https://karanlikgame.vercel.app/',
     liveLabel: 'Play now',
-  },
-  {
-    id: 'project-3',
-    number: '05',
-    title: 'Full-Stack Web Platform',
-    category: 'React • ASP.NET Core • SQL',
-    role: 'Full-Stack Development',
-    tools: 'React, ASP.NET Core, SQL, REST APIs',
-    description: undefined,
-    highlights: [],
-    images: [],
-    githubUrl: undefined,
-    liveUrl: undefined,
-  },
-  {
-    id: 'project-4',
-    number: '06',
-    title: 'Flutter Cross-Platform App',
-    category: 'Flutter • Dart • REST API',
-    role: 'Mobile Application Development',
-    tools: 'Flutter, Dart, REST API, SQL',
-    description: undefined,
-    highlights: [],
-    images: [],
-    githubUrl: undefined,
-    liveUrl: undefined,
   },
 ];
 
