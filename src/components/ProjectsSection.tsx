@@ -9,17 +9,17 @@ interface ProjectsSectionProps {
 /**
  * Project list shown on the page, in this order.
  * Screenshots live in public/projects/<project-folder>/.
- * TODO(Emre): add tech stack and your role for Ascend and Extendoroot; fill in projects 03 and 04.
+ * TODO(Emre): fill in projects 03 and 04; add GitHub links once the repos are public.
  */
 const PROJECTS: ProjectData[] = [
   {
     id: 'ascend',
     number: '01',
     title: 'Ascend',
-    category: 'Mobile App • Android',
+    category: 'Flutter • Firebase • Android',
     status: 'Live on Google Play',
-    role: undefined,
-    tools: undefined,
+    role: 'Mobile app development',
+    tools: 'Flutter, Dart, Firebase',
     description:
       'A gamified productivity app that turns focus sessions and daily habits into an RPG. Every focused minute deals damage to a procrastination boss, finished quests earn XP, coins and loot chests, and your character levels up as you build better habits.',
     highlights: [
@@ -45,7 +45,7 @@ const PROJECTS: ProjectData[] = [
     title: 'Extendoroot',
     category: 'Godot • 2D Pixel Art • Strategy',
     status: 'In Development',
-    role: undefined,
+    role: 'Co-developer in a two-person team',
     tools: 'Godot Engine, HTML5 export',
     description:
       'A 2D pixel-art strategy game about a lone tree recovering after a forest fire. You grow its roots through the soil to reach water, survive storms, heat waves and acid rain, and grow the tree until it brings the polluted air back under control. Playable in the browser on itch.io.',
@@ -53,14 +53,12 @@ const PROJECTS: ProjectData[] = [
       'Root-growing mechanic: extend roots around rocks to find underground water',
       'Linked tree health, water and air pollution systems shaped by weather events',
       'Story cutscenes, difficulty settings and Turkish / English language support',
-      'Built with Godot and exported to HTML5 so it runs in the browser',
+      'Built with Godot as a two-person team and exported to HTML5 so it runs in the browser',
     ],
     images: [
       '/projects/extendoroot/title.webp',
-      '/projects/extendoroot/intro.webp',
-      '/projects/extendoroot/healthy-tree.webp',
-      '/projects/extendoroot/autumn-tree.webp',
       '/projects/extendoroot/drought.webp',
+      '/projects/extendoroot/healthy-tree.webp',
       '/projects/extendoroot/fire.webp',
     ],
     githubUrl: undefined,
