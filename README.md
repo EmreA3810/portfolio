@@ -34,7 +34,7 @@ npm test         # unit tests (node:test)
 
 | What | Where |
 | --- | --- |
-| Email, social links, résumé link | `src/config/site.ts` |
+| Email and social links | `src/config/site.ts` |
 | Projects | `src/components/ProjectsSection.tsx` (images go in `public/projects/`) |
 | Terminal profile text | `src/utils/codeProfile.ts` |
 | About text | `src/components/AboutSection.tsx` |
