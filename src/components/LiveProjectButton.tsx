@@ -4,6 +4,7 @@ import { ArrowUpRight } from 'lucide-react';
 
 interface LiveProjectButtonProps {
   liveUrl?: string;
+  liveLabel?: string;
   githubUrl?: string;
   /** Used when the project has no public link yet: opens the details modal. */
   onDetails?: () => void;
@@ -19,6 +20,7 @@ const BASE_CLASS =
  */
 export const LiveProjectButton: React.FC<LiveProjectButtonProps> = ({
   liveUrl,
+  liveLabel,
   githubUrl,
   onDetails,
   className = '',
@@ -35,7 +37,7 @@ export const LiveProjectButton: React.FC<LiveProjectButtonProps> = ({
   if (href) {
     return (
       <motion.a {...motionProps} href={href} target="_blank" rel="noopener noreferrer">
-        <span>{liveUrl ? 'Live Demo' : 'GitHub'}</span>
+        <span>{liveUrl ? liveLabel || 'Live Demo' : 'GitHub'}</span>
         <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
       </motion.a>
     );

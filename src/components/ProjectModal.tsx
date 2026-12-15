@@ -88,23 +88,38 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
 
           {/* Screenshots */}
           {project.images.length > 0 && (
-            <div className={`grid grid-cols-1 gap-4 mb-8 ${project.images.length > 1 ? 'md:grid-cols-2' : ''}`}>
-              {project.images.map((src, i) => (
-                <div
-                  key={src}
-                  className={`rounded-[28px] overflow-hidden bg-black/40 border border-white/10 ${
-                    project.images.length === 3 && i === 0 ? 'md:row-span-2' : ''
-                  }`}
-                >
-                  <img
-                    src={src}
-                    alt={`${project.title} screenshot ${i + 1}`}
-                    className="w-full h-full max-h-[420px] object-cover"
-                    loading="lazy"
-                  />
-                </div>
-              ))}
-            </div>
+            project.imageLayout === 'phone' ? (
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mb-8">
+                {project.images.map((src, i) => (
+                  <div key={src} className="rounded-[22px] overflow-hidden border border-white/10 bg-black/40">
+                    <img
+                      src={src}
+                      alt={`${project.title} screenshot ${i + 1}`}
+                      className="w-full h-auto"
+                      loading="lazy"
+                    />
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className={`grid grid-cols-1 gap-4 mb-8 ${project.images.length > 1 ? 'md:grid-cols-2' : ''}`}>
+                {project.images.map((src, i) => (
+                  <div
+                    key={src}
+                    className={`rounded-[28px] overflow-hidden bg-black/40 border border-white/10 ${
+                      project.images.length === 3 && i === 0 ? 'md:row-span-2' : ''
+                    }`}
+                  >
+                    <img
+                      src={src}
+                      alt={`${project.title} screenshot ${i + 1}`}
+                      className="w-full h-full max-h-[420px] object-cover"
+                      loading="lazy"
+                    />
+                  </div>
+                ))}
+              </div>
+            )
           )}
 
           {/* Highlights */}
@@ -169,7 +184,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                   className="inline-flex items-center gap-1.5 text-[#7C93FF] hover:text-white transition-colors"
                 >
                   <ExternalLink className="w-4 h-4" aria-hidden="true" />
-                  Live demo
+                  {project.liveLabel || 'Live demo'}
                 </a>
               )}
             </div>

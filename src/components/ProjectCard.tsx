@@ -19,6 +19,10 @@ export interface ProjectData {
   images: string[];
   githubUrl?: string;
   liveUrl?: string;
+  /** Text for the live link, e.g. "Google Play" or "Play on itch.io". Defaults to "Live Demo". */
+  liveLabel?: string;
+  /** 'phone' shows portrait screenshots side by side instead of the landscape layouts. */
+  imageLayout?: 'landscape' | 'phone';
 }
 
 interface ProjectCardProps {
@@ -70,7 +74,8 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   const targetScale = 1 - (totalCards - 1 - index) * 0.03;
   const scale = useTransform(scrollYProgress, [0, 1], [1, targetScale]);
 
-  const images = project.images.slice(0, 3);
+  const isPhone = project.imageLayout === 'phone';
+  const images = project.images.slice(0, isPhone ? 4 : 3);
   const openDetails = () => onSelectProject?.(project);
 
   return (
@@ -121,6 +126,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
 
           <LiveProjectButton
             liveUrl={project.liveUrl}
+            liveLabel={project.liveLabel}
             githubUrl={project.githubUrl}
             onDetails={openDetails}
           />
@@ -136,13 +142,33 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
         >
           {images.length === 0 && <ProjectPlaceholder project={project} />}
 
-          {images.length === 1 && (
+          {isPhone && images.length > 0 && (
+            <div
+              className="w-full rounded-[40px] sm:rounded-[50px] md:rounded-[60px] overflow-hidden border border-white/5 flex items-center justify-center gap-3 sm:gap-5 md:gap-6 px-4 py-6 sm:py-8"
+              style={{
+                background:
+                  'radial-gradient(90% 80% at 50% 0%, rgba(61,90,254,0.22) 0%, rgba(24,25,30,0) 65%), #121316',
+              }}
+            >
+              {images.map((src, i) => (
+                <div
+                  key={src}
+                  className={`${i >= 2 ? 'hidden sm:block' : ''} rounded-[22px] sm:rounded-[28px] overflow-hidden border border-white/10 shadow-2xl transition-transform duration-500 group-hover:-translate-y-2`}
+                  style={{ height: 'clamp(280px, 36vw, 520px)', aspectRatio: '720 / 1471' }}
+                >
+                  <img src={src} alt="" className="w-full h-full object-cover select-none" loading="lazy" />
+                </div>
+              ))}
+            </div>
+          )}
+
+          {!isPhone && images.length === 1 && (
             <div className={IMAGE_FRAME} style={{ height: 'clamp(260px, 38vw, 560px)' }}>
               <img src={images[0]} alt="" className={IMAGE_CLASS} loading="lazy" />
             </div>
           )}
 
-          {images.length === 2 && (
+          {!isPhone && images.length === 2 && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 md:gap-5">
               {images.map((src) => (
                 <div key={src} className={IMAGE_FRAME} style={{ height: 'clamp(200px, 34vw, 520px)' }}>
@@ -152,9 +178,9 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             </div>
           )}
 
-          {images.length === 3 && (
+          {!isPhone && images.length === 3 && (
             <div className="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 md:gap-5 w-full items-stretch">
-              <div className="md:col-span-5 flex flex-col gap-3 sm:gap-4 md:gap-5">
+              <div className="hidden md:col-span-5 md:flex flex-col gap-3 sm:gap-4 md:gap-5">
                 <div className={IMAGE_FRAME} style={{ height: 'clamp(130px, 16vw, 230px)' }}>
                   <img src={images[0]} alt="" className={IMAGE_CLASS} loading="lazy" />
                 </div>

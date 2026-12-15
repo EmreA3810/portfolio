@@ -7,14 +7,69 @@ interface ProjectsSectionProps {
 }
 
 /**
- * TODO(Emre): fill in description, highlights, githubUrl/liveUrl and images for each project.
- * Put screenshots in public/projects/<project-folder>/ and list them in `images`
- * (1-3 images look best; WebP or JPG around 1600px wide).
+ * Project list shown on the page, in this order.
+ * Screenshots live in public/projects/<project-folder>/.
+ * TODO(Emre): add tech stack and your role for Ascend and Extendoroot; fill in projects 03 and 04.
  */
 const PROJECTS: ProjectData[] = [
   {
-    id: 'project-1',
+    id: 'ascend',
     number: '01',
+    title: 'Ascend',
+    category: 'Mobile App • Android',
+    status: 'Live on Google Play',
+    role: undefined,
+    tools: undefined,
+    description:
+      'A gamified productivity app that turns focus sessions and daily habits into an RPG. Every focused minute deals damage to a procrastination boss, finished quests earn XP, coins and loot chests, and your character levels up as you build better habits.',
+    highlights: [
+      'Battle Mode focus timer: pick a category (study, sport, reading, coding) and fight a boss with every focused minute',
+      'Daily and weekly quests with progress tracking, XP, coins and chest rewards',
+      'Character progression with levels, XP and Focus / Energy / Knowledge stats, plus a wardrobe for outfits',
+      'Email and Google sign-in, streaks, leagues and clubs, and a built-in lo-fi music player',
+    ],
+    images: [
+      '/projects/ascend/home.webp',
+      '/projects/ascend/focus.webp',
+      '/projects/ascend/quests.webp',
+      '/projects/ascend/login.webp',
+    ],
+    imageLayout: 'phone',
+    githubUrl: undefined,
+    liveUrl: 'https://play.google.com/store/apps/details?id=com.everblake.ascend',
+    liveLabel: 'Google Play',
+  },
+  {
+    id: 'extendoroot',
+    number: '02',
+    title: 'Extendoroot',
+    category: 'Godot • 2D Pixel Art • Strategy',
+    status: 'In Development',
+    role: undefined,
+    tools: 'Godot Engine, HTML5 export',
+    description:
+      'A 2D pixel-art strategy game about a lone tree recovering after a forest fire. You grow its roots through the soil to reach water, survive storms, heat waves and acid rain, and grow the tree until it brings the polluted air back under control. Playable in the browser on itch.io.',
+    highlights: [
+      'Root-growing mechanic: extend roots around rocks to find underground water',
+      'Linked tree health, water and air pollution systems shaped by weather events',
+      'Story cutscenes, difficulty settings and Turkish / English language support',
+      'Built with Godot and exported to HTML5 so it runs in the browser',
+    ],
+    images: [
+      '/projects/extendoroot/title.webp',
+      '/projects/extendoroot/intro.webp',
+      '/projects/extendoroot/healthy-tree.webp',
+      '/projects/extendoroot/autumn-tree.webp',
+      '/projects/extendoroot/drought.webp',
+      '/projects/extendoroot/fire.webp',
+    ],
+    githubUrl: undefined,
+    liveUrl: 'https://jeeareen-games.itch.io/extendoroot',
+    liveLabel: 'Play on itch.io',
+  },
+  {
+    id: 'project-3',
+    number: '03',
     title: 'Full-Stack Web Platform',
     category: 'React • ASP.NET Core • SQL',
     role: 'Full-Stack Development',
@@ -26,39 +81,12 @@ const PROJECTS: ProjectData[] = [
     liveUrl: undefined,
   },
   {
-    id: 'project-2',
-    number: '02',
+    id: 'project-4',
+    number: '04',
     title: 'Flutter Cross-Platform App',
     category: 'Flutter • Dart • REST API',
     role: 'Mobile Application Development',
     tools: 'Flutter, Dart, REST API, SQL',
-    description: undefined,
-    highlights: [],
-    images: [],
-    githubUrl: undefined,
-    liveUrl: undefined,
-  },
-  {
-    id: 'project-3',
-    number: '03',
-    title: 'Godot Engine Game Prototype',
-    category: 'Godot • GDScript • Game Dev',
-    role: 'Gameplay Programming',
-    tools: 'Godot Engine, GDScript, Python',
-    description: undefined,
-    highlights: [],
-    images: [],
-    githubUrl: undefined,
-    liveUrl: undefined,
-  },
-  {
-    id: 'project-4',
-    number: '04',
-    title: 'Focus App',
-    category: 'Flutter • Mobile',
-    status: 'In Progress',
-    role: 'Mobile App Architecture & UI',
-    tools: 'Flutter, Dart, Local Storage, SQL',
     description: undefined,
     highlights: [],
     images: [],
