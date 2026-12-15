@@ -8,5 +8,6 @@ coverage/
 !.env.example
 .aistudio/
 
-# Original AI-generated icon renders (large); optimized copies live in public/icons
+# Original high-resolution design sources; optimized copies live in public/
 design/
+.claude/
