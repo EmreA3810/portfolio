@@ -16,9 +16,9 @@ const INTERESTS: InterestItem[] = [
   },
   {
     id: '02',
-    name: 'Python & Systems / Scripting',
+    name: 'AI & RAG (Python)',
     description:
-      'Writing efficient algorithms, backend services, automated scripts, and exploring data pipelines and computational tools with Python.',
+      'Building retrieval-augmented assistants in Python that answer from your own documents, with embeddings, similarity search and local language models that keep data private.',
   },
   {
     id: '03',
@@ -37,6 +37,12 @@ const INTERESTS: InterestItem[] = [
     name: 'Mobile Development (Flutter) & SQL',
     description:
       'Engineering sleek cross-platform Android & iOS apps with Flutter and Dart, backed by structured relational databases and SQL.',
+  },
+  {
+    id: '06',
+    name: 'Embedded Systems & Signal Processing',
+    description:
+      'Connecting software to hardware: ESP32 firmware, sensor data over serial, and real-time audio analysis with FFT in Python.',
   },
 ];
 
