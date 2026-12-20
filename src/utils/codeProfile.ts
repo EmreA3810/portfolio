@@ -1,4 +1,4 @@
-export type ProfileTrackId = 'backend' | 'mobile' | 'gamedev';
+export type ProfileTrackId = 'backend' | 'mobile' | 'gamedev' | 'ai';
 
 export type TerminalTokenKind =
   | 'prompt'
@@ -37,6 +37,9 @@ const CLI_KEYWORDS = new Set([
   'Languages',
   'Systems',
   'Building',
+  'Shipped',
+  'Built',
+  'Models',
   'Stack',
   'Engine',
   'Tools',
@@ -51,6 +54,9 @@ const TECH_IDENTIFIERS = [
   'State Machines',
   'Custom Physics',
   'REST APIs',
+  'Streamlit',
+  'Firebase',
+  'SQLite',
   'TypeScript',
   'GDScript',
   'Flutter',
@@ -192,6 +198,7 @@ export const CODE_PROFILE_TRACKS: readonly CodeProfileTrack[] = [
     technologies: [
       'Flutter',
       'Dart',
+      'Firebase',
       'REST APIs',
       'SQL',
       'Android',
@@ -201,8 +208,8 @@ export const CODE_PROFILE_TRACKS: readonly CodeProfileTrack[] = [
       `${PROMPT}run mobile.dart`,
       'University  - "Abdullah Gül University" (Computer Engineering)',
       'Status      - "Open to Software Internships & Roles"',
-      'Building    - "Focus App" — Cross-Platform Mobile Project',
-      'Stack       - Flutter, Dart, REST APIs, SQL',
+      'Shipped     - "Ascend" (Google Play) & "SafeZone"',
+      'Stack       - Flutter, Dart, Firebase, REST APIs, SQL',
       'Focus       - "Fast Android & iOS apps with clean architecture"',
       PROMPT,
     ]),
@@ -226,6 +233,29 @@ export const CODE_PROFILE_TRACKS: readonly CodeProfileTrack[] = [
       'Engine      - Godot Engine (2D & 3D)',
       'Tools       - GDScript, Python, State Machines, Custom Physics',
       'Focus       - "Responsive gameplay loops & interactive mechanics"',
+      PROMPT,
+    ]),
+  },
+  {
+    id: 'ai',
+    label: 'AI / RAG',
+    filename: 'rag.py',
+    runningHeader: 'running rag.py',
+    technologies: [
+      'Python',
+      'RAG',
+      'Embeddings',
+      'Local LLMs',
+      'SQLite',
+      'Streamlit',
+    ],
+    lines: buildHighlightedLines([
+      `${PROMPT}run rag.py`,
+      'University  - "Abdullah Gül University" (Computer Engineering)',
+      'Status      - "Open to Software Internships & Roles"',
+      'Built       - "Device Manual RAG Assistant" — offline PDF Q&A',
+      'Stack       - Python, Embeddings, SQLite, Streamlit',
+      'Focus       - "Grounded answers, private data & local models"',
       PROMPT,
     ]),
   },

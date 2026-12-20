@@ -21,8 +21,8 @@ const TOKEN_CLASSES: Record<TerminalTokenKind, string> = {
   plain: 'text-[#E8EEF5]',
 };
 
-const SETTLE_CHARS_PER_SECOND = 68;
-const SCRAMBLE_WINDOW_CHARS = 8;
+const SETTLE_CHARS_PER_SECOND = 120;
+const SCRAMBLE_WINDOW_CHARS = 4;
 const SCRAMBLE_FRAME_MS = 46;
 
 export const CodeProfileSection: React.FC = () => {

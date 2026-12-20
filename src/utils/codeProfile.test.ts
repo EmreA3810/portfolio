@@ -9,8 +9,8 @@ import {
   tokenizeTerminalLine,
 } from './codeProfile';
 
-test('all three terminal tracks use CLI prompt output rather than source code', () => {
-  assert.equal(CODE_PROFILE_TRACKS.length, 3);
+test('all terminal tracks use CLI prompt output rather than source code', () => {
+  assert.equal(CODE_PROFILE_TRACKS.length, 4);
 
   const backend = getProfileTrack('backend');
   assert.equal(backend.runningHeader, 'running backend.java');
@@ -23,6 +23,10 @@ test('all three terminal tracks use CLI prompt output rather than source code', 
   const gamedev = getProfileTrack('gamedev');
   assert.equal(gamedev.runningHeader, 'running gamedev.gd');
   assert.ok(gamedev.technologies.includes('Godot Engine'));
+
+  const ai = getProfileTrack('ai');
+  assert.equal(ai.runningHeader, 'running rag.py');
+  assert.ok(ai.technologies.includes('Python'));
 
   for (const track of CODE_PROFILE_TRACKS) {
     const fullText = track.lines
