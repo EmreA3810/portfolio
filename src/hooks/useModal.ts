@@ -23,6 +23,8 @@ export function useModal(
     const previouslyFocused = document.activeElement as HTMLElement | null;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    // Pauses decorative animations behind the dialog (see .modal-open in index.css).
+    document.body.classList.add('modal-open');
 
     // The dialog is already in the DOM when this effect runs, so focus it right away.
     const dialog = dialogRef.current;
@@ -60,6 +62,7 @@ export function useModal(
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = previousOverflow;
+      document.body.classList.remove('modal-open');
       previouslyFocused?.focus?.();
     };
   }, [isOpen, dialogRef]);

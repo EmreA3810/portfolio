@@ -2,7 +2,9 @@
 
 Personal portfolio of Emre Akdağ, Computer Engineering student at Abdullah Gül University.
 
-The site has an interactive terminal-style profile (Backend / Mobile / Game Dev), an interests section, stacked project cards with detail views, and a contact form that opens your mail app.
+**Live site: [emreakdag.dev](https://emreakdag.dev)**
+
+The site has an interactive terminal-style profile (Backend / Mobile / Game Dev / AI), an interests section, stacked project cards with detail views, and a contact form that sends messages through Web3Forms.
 
 ## Tech
 
@@ -34,7 +36,7 @@ npm test         # unit tests (node:test)
 
 | What | Where |
 | --- | --- |
-| Email and social links | `src/config/site.ts` |
+| Email, social links, Web3Forms key | `src/config/site.ts` |
 | Projects | `src/components/ProjectsSection.tsx` (images go in `public/projects/`) |
 | Terminal profile text | `src/utils/codeProfile.ts` |
 | About text | `src/components/AboutSection.tsx` |
@@ -42,4 +44,4 @@ npm test         # unit tests (node:test)
 
 ## Deploying
 
-The output of `npm run build` is a static site in `dist/` and can be hosted on Vercel, Netlify, GitHub Pages or Cloudflare Pages. After deploying, set the full URL in the `og:image` tag in `index.html` so link previews show the image.
+The site is deployed on Vercel at [emreakdag.dev](https://emreakdag.dev); every push to `main` publishes a new version. `vercel.json` sets the security headers (CSP, frame, referrer and permissions policies). The output of `npm run build` is a static site in `dist/`, so any static host works too.

@@ -237,7 +237,7 @@ export const LiquidCursor: React.FC = () => {
   return (
     <div
       ref={cursorRef}
-      className="fixed top-0 left-0 pointer-events-none z-[999999] flex items-center justify-center will-change-transform transition-[width,height,background-color,border,box-shadow,backdrop-filter] duration-250 ease-out"
+      className="fixed top-0 left-0 pointer-events-none z-[999999] flex items-center justify-center will-change-transform transition-[width,height,background-color,border,box-shadow] duration-250 ease-out"
       style={{
         width: `${size}px`,
         height: `${size}px`,
@@ -253,8 +253,6 @@ export const LiquidCursor: React.FC = () => {
           : isPointer
           ? 'rgba(255, 255, 255, 0.22)'
           : 'rgba(255, 255, 255, 0.35)',
-        backdropFilter: 'blur(10px)',
-        WebkitBackdropFilter: 'blur(10px)',
         border: isOverLightSection
           ? isPointer
             ? '1px solid rgba(61, 90, 254, 0.45)'

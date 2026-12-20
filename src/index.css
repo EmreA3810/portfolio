@@ -120,3 +120,10 @@
 @media (prefers-reduced-motion: reduce) {
   .glass-float { animation: none; }
 }
+
+/* While a dialog is open the page behind it is hidden, so stop its looping animations. */
+.modal-open .glass-float,
+.modal-open .animate-pulse,
+.modal-open .computer-caret-blink {
+  animation-play-state: paused;
+}
