@@ -15,7 +15,8 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  const [botcheck, setBotcheck] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const copyTimerRef = useRef<number | null>(null);
   const submitTimerRef = useRef<number | null>(null);
@@ -38,9 +39,8 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
     copyTimerRef.current = window.setTimeout(() => setCopiedEmail(false), 2000);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-
+  /** Opens the visitor's mail app with the message filled in. Used as a fallback if sending fails. */
+  const openMailApp = () => {
     const subject = encodeURIComponent(
       name.trim() ? `Portfolio Message from ${name.trim()}` : 'Hello Emre — Portfolio Inquiry'
     );
@@ -51,23 +51,43 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
       message.trim(),
     ].filter(Boolean);
     const body = encodeURIComponent(bodyLines.join('\n'));
-    const mailtoUrl = `mailto:${SITE.email}?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:${SITE.email}?subject=${subject}&body=${body}`;
+  };
 
-    const mailLink = document.createElement('a');
-    mailLink.href = mailtoUrl;
-    document.body.appendChild(mailLink);
-    mailLink.click();
-    document.body.removeChild(mailLink);
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (status === 'sending') return;
+    setStatus('sending');
 
-    setIsSubmitted(true);
-    if (submitTimerRef.current) window.clearTimeout(submitTimerRef.current);
-    submitTimerRef.current = window.setTimeout(() => {
-      setIsSubmitted(false);
-      onClose();
-      setName('');
-      setEmail('');
-      setMessage('');
-    }, 2200);
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: SITE.web3formsKey,
+          subject: `Portfolio message from ${name.trim()}`,
+          from_name: 'Portfolio contact form',
+          name: name.trim(),
+          ...(email.trim() ? { email: email.trim() } : {}),
+          message: message.trim(),
+          botcheck,
+        }),
+      });
+      const result = await response.json().catch(() => null);
+      if (!response.ok || !result?.success) throw new Error(result?.message || 'Send failed');
+
+      setStatus('sent');
+      if (submitTimerRef.current) window.clearTimeout(submitTimerRef.current);
+      submitTimerRef.current = window.setTimeout(() => {
+        onClose();
+        setStatus('idle');
+        setName('');
+        setEmail('');
+        setMessage('');
+      }, 2600);
+    } catch {
+      setStatus('error');
+    }
   };
 
   return (
@@ -105,16 +125,16 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
               <X className="w-6 h-6" />
             </button>
 
-            {isSubmitted ? (
+            {status === 'sent' ? (
               <div className="py-12 flex flex-col items-center justify-center text-center">
                 <div className="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mb-6">
                   <CheckCircle2 className="w-10 h-10" />
                 </div>
                 <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-wide text-white mb-2">
-                  Opening Your Mail App!
+                  Message Sent!
                 </h3>
                 <p className="text-[#D7E2EA]/70 max-w-sm font-light">
-                  Your message to <span className="text-white font-normal">{SITE.email}</span> is ready to send. Thanks for reaching out!
+                  Thanks for reaching out. I&apos;ll get back to you{email.trim() ? ' by email' : ''} as soon as I can.
                 </p>
               </div>
             ) : (
@@ -124,11 +144,21 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
                     Let&apos;s Talk
                   </h3>
                   <p className="text-[#D7E2EA]/70 text-sm sm:text-base mt-2 font-light leading-relaxed">
-                    Internship offers, project ideas, or just a hello. Your mail app will open with the message ready to send.
+                    Internship offers, project ideas, or just a hello. Your message comes straight to my inbox.
                   </p>
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-4">
+                  {/* Honeypot: hidden from people, bots that tick it are rejected by Web3Forms */}
+                  <input
+                    type="checkbox"
+                    name="botcheck"
+                    className="hidden"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    checked={botcheck}
+                    onChange={(e) => setBotcheck(e.target.checked)}
+                  />
                   <div>
                     <label htmlFor="contact-name" className="block text-xs uppercase tracking-wider font-medium text-[#D7E2EA]/70 mb-1.5">
                       Your Name
@@ -147,7 +177,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
 
                   <div>
                     <label htmlFor="contact-email" className="block text-xs uppercase tracking-wider font-medium text-[#D7E2EA]/70 mb-1.5">
-                      Your Email <span className="normal-case tracking-normal text-[#D7E2EA]/40">(optional)</span>
+                      Your Email <span className="normal-case tracking-normal text-[#D7E2EA]/40">(optional, so I can reply)</span>
                     </label>
                     <input
                       id="contact-email"
@@ -174,6 +204,16 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
                       className="w-full bg-[#1A1C22] border border-white/10 rounded-2xl px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-[#3D5AFE] transition-colors text-sm resize-none"
                     />
                   </div>
+
+                  {status === 'error' && (
+                    <p role="alert" className="text-sm text-red-300 bg-red-500/10 border border-red-400/20 rounded-2xl px-4 py-3 font-light">
+                      The message couldn&apos;t be sent.{' '}
+                      <button type="button" onClick={openMailApp} className="underline underline-offset-2 text-white cursor-pointer">
+                        Open your mail app instead
+                      </button>{' '}
+                      or write to {SITE.email}.
+                    </p>
+                  )}
 
                   <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
                     <div className="flex flex-wrap items-center gap-2.5">
@@ -203,7 +243,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
                         )}
                       </button>
                     </div>
-                    <ContactButton label="Send Email" type="submit" />
+                    <ContactButton label={status === 'sending' ? 'Sending…' : 'Send Message'} type="submit" />
                   </div>
                 </form>
               </div>
