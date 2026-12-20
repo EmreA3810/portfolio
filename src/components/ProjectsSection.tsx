@@ -9,6 +9,7 @@ interface ProjectsSectionProps {
 /**
  * Project list shown on the page, in this order.
  * Screenshots live in public/projects/<project-folder>/.
+ * TODO(Emre): screenshots for Sonova and Factory Lab; your exact role in both.
  */
 const PROJECTS: ProjectData[] = [
   {
@@ -104,6 +105,46 @@ const PROJECTS: ProjectData[] = [
     githubUrl: undefined,
     liveUrl: 'https://karanlikgame.vercel.app/',
     liveLabel: 'Play now',
+  },
+  {
+    id: 'sonova',
+    number: '05',
+    title: 'Sonova',
+    category: 'Python • ESP32 • Signal Processing',
+    status: 'In Progress',
+    role: 'Computer engineering member of a five-person interdisciplinary team',
+    tools: 'Python, NumPy FFT, ESP32 (Arduino), 16x2 LCD, USB serial',
+    description:
+      'A low-cost acoustic early-warning prototype for noisy workstations. A laptop microphone measures A-weighted sound levels and the dominant frequency in 5-second windows, and an ESP32-driven LCD shows a real-time prompt to wear hearing protection when noise gets dangerous. Built as a university team project (GLB 300).',
+    highlights: [
+      'Signal pipeline: 16 kHz capture, Hann-windowed FFT for dominant frequency and IEC 61672 A-weighting, sent to the ESP32 over serial',
+      'Calibrated against a Class 2 sound level meter with 1.20 dB mean error and 95% alert accuracy over 20 trials',
+      'In a 15-person user study, 93% put on hearing protection within 10 seconds with the display, versus 40% without it',
+      'ESP32 firmware for a 16x2 LCD in 4-bit write-only mode, on a hardware budget of 562 TL',
+    ],
+    images: [],
+    githubUrl: 'https://github.com/EmreA3810/sonova-glb300',
+    liveUrl: undefined,
+  },
+  {
+    id: 'factory-lab',
+    number: '06',
+    title: 'The Factory Lab',
+    category: 'Python • Streamlit • Optimization',
+    status: undefined,
+    role: undefined,
+    tools: 'Python, Streamlit, Pandas, GAMSPy',
+    description:
+      'A cyberpunk-themed management game where you recruit engineers, manage a budget and solve daily factory crises. An optimization model built with GAMSPy recommends the best team assignment under department constraints.',
+    highlights: [
+      'Recruitment and crisis gameplay loop across multiple levels, with budget carried between levels and bonuses for high efficiency',
+      'GAMSPy optimization model that assigns staff to departments under skill and teamwork constraints',
+      'Candidate cards with stats, hidden traits and role-based avatars',
+      'Streamlit dashboard with a custom cyberpunk theme and session-state game flow',
+    ],
+    images: [],
+    githubUrl: 'https://github.com/EmreA3810/FactoryLab',
+    liveUrl: undefined,
   },
 ];
 
