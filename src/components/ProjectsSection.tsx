@@ -44,7 +44,7 @@ const PROJECTS: ProjectData[] = [
     number: '02',
     title: 'Extendoroot',
     category: 'Godot • 2D Pixel Art • Strategy',
-    status: 'In Development',
+    status: 'Game Jam Project',
     role: 'Co-developer in a two-person team',
     tools: 'Godot Engine, HTML5 export',
     description:
@@ -131,7 +131,7 @@ const PROJECTS: ProjectData[] = [
     number: '06',
     title: 'The Factory Lab',
     category: 'Python • Streamlit • Optimization',
-    status: undefined,
+    status: 'Hackathon Project',
     role: undefined,
     tools: 'Python, Streamlit, Pandas, GAMSPy',
     description:

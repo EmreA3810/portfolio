@@ -49,7 +49,7 @@ interface AboutSectionProps {
 
 export const AboutSection: React.FC<AboutSectionProps> = ({ onContactClick }) => {
   const aboutText =
-    "I am a Computer Engineering student at Abdullah Gül University passionate about software engineering, game mechanics, and modern application development. Focused on Java, Python, Godot, ASP.NET, React, SQL, and Flutter mobile apps. Always eager to build, solve complex problems, and contribute to ambitious software projects!";
+    "I am a Computer Engineering student at Abdullah Gül University passionate about software engineering, game mechanics, and modern application development. Focused on Java, Python, Godot, ASP.NET, React, SQL, Flutter and Firebase mobile apps, and local AI / RAG tools. Always eager to build, solve complex problems, and contribute to ambitious software projects!";
 
   return (
     <section

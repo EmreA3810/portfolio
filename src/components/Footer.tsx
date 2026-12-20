@@ -232,7 +232,8 @@ export const Footer: React.FC<FooterProps> = ({ onContactClick }) => {
             <ul className="space-y-2.5 font-light text-[#D7E2EA]/70">
               <li>Java & Python</li>
               <li>React & ASP.NET</li>
-              <li>Flutter & Mobile</li>
+              <li>Flutter & Firebase</li>
+              <li>AI / RAG & Local LLMs</li>
               <li>Godot Engine (Games)</li>
               <li>SQL Databases</li>
             </ul>
