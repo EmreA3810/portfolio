@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 
 /**
  * Single-circle Liquid & Frosted Glass Cursor
- * - A single elegant glass circle with fluid inertia and subtle velocity squash
+ * - A single round glass circle that follows the mouse smoothly
  * - Expands smoothly over buttons & interactive elements
  * - Morphs into a frosted glass badge with contextual text ("View") over project cards
  * - Zero trailing dots (only one unified circle)
@@ -29,6 +29,8 @@ export const LiquidCursor: React.FC = () => {
   const animationFrameId = useRef<number | null>(null);
   // Mirrors cursorMode so the render loop can read it without re-subscribing listeners.
   const cursorModeRef = useRef<'default' | 'pointer' | 'badge'>('default');
+  const labelValueRef = useRef('');
+  const isOverLightRef = useRef(false);
 
   // Check device capabilities (desktop mouse only)
   useEffect(() => {
@@ -79,7 +81,10 @@ export const LiquidCursor: React.FC = () => {
       if (!target) return;
 
       const isOverLight = !!target.closest('#interests');
-      setIsOverLightSection(isOverLight);
+      if (isOverLight !== isOverLightRef.current) {
+        isOverLightRef.current = isOverLight;
+        setIsOverLightSection(isOverLight);
+      }
 
       const interactiveEl = target.closest<HTMLElement>(
         '[data-cursor], [data-magnetic="true"], button, a, nav button'
@@ -99,13 +104,9 @@ export const LiquidCursor: React.FC = () => {
             (interactiveEl.tagName === 'BUTTON' || interactiveEl.tagName === 'A'));
 
         if (cursorData && cursorData !== 'pointer') {
-          cursorModeRef.current = 'badge';
-          setCursorMode('badge');
-          setActiveLabel(cursorData);
+          setMode('badge', cursorData);
         } else {
-          cursorModeRef.current = 'pointer';
-          setCursorMode('pointer');
-          setActiveLabel('');
+          setMode('pointer', '');
         }
 
         if (isMagnetic) {
@@ -128,9 +129,7 @@ export const LiquidCursor: React.FC = () => {
           activeMagneticEl.current = null;
         }
       } else {
-        cursorModeRef.current = 'default';
-        setCursorMode('default');
-        setActiveLabel('');
+        setMode('default', '');
 
         if (activeMagneticEl.current) {
           resetMagneticElement(activeMagneticEl.current);
@@ -138,6 +137,19 @@ export const LiquidCursor: React.FC = () => {
         }
       }
     };
+
+    // Only touch React state when something actually changed, so moving the mouse
+    // does not re-render the cursor on every event.
+    function setMode(mode: 'default' | 'pointer' | 'badge', label: string) {
+      if (mode !== cursorModeRef.current) {
+        cursorModeRef.current = mode;
+        setCursorMode(mode);
+      }
+      if (label !== labelValueRef.current) {
+        labelValueRef.current = label;
+        setActiveLabel(label);
+      }
+    }
 
     const resetMagneticElement = (el: HTMLElement) => {
       el.style.transform = 'translate3d(0px, 0px, 0)';
@@ -175,29 +187,15 @@ export const LiquidCursor: React.FC = () => {
       const cursor = cursorRef.current;
 
       if (cursor && isVisible.current) {
-        const ease = 0.20;
-        const maxStretch = 0.30;
+        // Follow the mouse closely and keep the circle round: no velocity stretch.
+        const ease = 0.35;
 
         currentPos.current.x += (targetPos.current.x - currentPos.current.x) * ease;
         currentPos.current.y += (targetPos.current.y - currentPos.current.y) * ease;
 
-        const vx = targetPos.current.x - currentPos.current.x;
-        const vy = targetPos.current.y - currentPos.current.y;
-        const speed = Math.hypot(vx, vy);
-        const angle = Math.atan2(vy, vx);
-
-        let stretch = 0;
-        let rotAngle = 0;
-        if (cursorModeRef.current === 'default') {
-          stretch = Math.min(speed * 0.003, maxStretch);
-          rotAngle = angle;
-        }
-
         const clickScale = isMouseDown.current ? 0.85 : 1;
 
-        cursor.style.transform = `translate3d(${currentPos.current.x}px, ${currentPos.current.y}px, 0) translate(-50%, -50%) rotate(${rotAngle}rad) scale(${
-          (1 + stretch) * clickScale
-        }, ${(1 - stretch * 0.5) * clickScale})`;
+        cursor.style.transform = `translate3d(${currentPos.current.x}px, ${currentPos.current.y}px, 0) translate(-50%, -50%) scale(${clickScale})`;
 
         cursor.style.opacity = isVisible.current ? '1' : '0';
       } else if (cursor) {
